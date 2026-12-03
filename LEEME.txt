@@ -1,0 +1,11 @@
+VETGUARDIA - app instalable
+
+1. Descomprime esta carpeta en tu computador.
+2. Entra a https://app.netlify.com/drop y arrastra la carpeta vetguardia-pwa completa.
+   (Si te pide crear una cuenta gratuita para que el sitio no expire, créala.)
+3. Netlify te da un enlace https. Ábrelo en Chrome (Android) o Safari (iPhone).
+4. Android: menú de tres puntos > Instalar app (o Agregar a la pantalla principal).
+   iPhone: botón Compartir > Añadir a pantalla de inicio.
+5. Después de abrirla una vez con internet, la app también funciona sin conexión.
+
+Para actualizar: vuelve a subir la carpeta al mismo sitio en Netlify.

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VetGuardia</title>
+<meta name="theme-color" content="#0d1a19">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VetGuardia">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2faf7;--glow:rgba(14,159,142,.16);--card:#fff;--tx:#0f2a2e;--mut:#668084;--bd:#dcebe7;--soft:#eef7f4;--ac:#0e9f8e;--acx:#fff;--acs:#e1f5f0;--gr:#0e9f8e;--ok:#0e9f8e;--warn:#e0701b;--sh:0 8px 24px rgba(15,70,70,.07);--btn:linear-gradient(135deg,#0e9f8e,#18b57a);--num:linear-gradient(135deg,#0e9f8e,#2aa8d8);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a19;--glow:rgba(79,209,190,.10);--card:#132628;--tx:#e6f4f1;--mut:#86a3a3;--bd:#1d3335;--soft:#1a3033;--ac:#4fd1be;--acx:#04201c;--acs:#143533;--gr:#4fd1be;--ok:#4fd1be;--warn:#fb923c;--sh:none;--btn:linear-gradient(135deg,#4fd1be,#6ee7a0);--num:linear-gradient(135deg,#4fd1be,#7dd3fc)}}
+:root[data-theme="dark"]{--bg:#0d1a19;--glow:rgba(79,209,190,.10);--card:#132628;--tx:#e6f4f1;--mut:#86a3a3;--bd:#1d3335;--soft:#1a3033;--ac:#4fd1be;--acx:#04201c;--acs:#143533;--gr:#4fd1be;--ok:#4fd1be;--warn:#fb923c;--sh:none;--btn:linear-gradient(135deg,#4fd1be,#6ee7a0);--num:linear-gradient(135deg,#4fd1be,#7dd3fc)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 360px at 90% -120px,var(--glow),transparent 70%),var(--bg);color:var(--tx);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{max-width:500px;margin:0 auto;padding:22px 16px 48px}
+.hd{display:flex;align-items:center;gap:12px;margin:2px 0 20px}
+.lg{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#0e9f8e,#22c55e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 8px 18px rgba(14,159,142,.28)}
+.ht{font-size:21px;font-weight:700;letter-spacing:-.02em}.hs{font-size:12px;color:var(--mut)}
+.nv{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;padding:2px}
+.nv button{flex:none;padding:9px 16px;border-radius:99px;border:0;background:none;color:var(--mut);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.nv button.on{background:var(--ac);color:var(--acx);box-shadow:0 6px 14px rgba(14,159,142,.25)}
+.sn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+.sn button{flex:none;padding:7px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--mut);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.sn button.on{background:var(--acs);color:var(--ac);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
+label{display:block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:16px 0 7px}
+select,input,textarea{width:100%;height:48px;padding:0 15px;font-size:16px;font-family:inherit;border:1.5px solid transparent;border-radius:16px;background:var(--soft);color:var(--tx);outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{height:auto;min-height:84px;padding:12px 15px;resize:vertical}
+select:focus,input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--acs)}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.65}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.big{font-size:78px;font-weight:300;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums;letter-spacing:-.03em;background:var(--num);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{width:100%;height:50px;border:0;border-radius:16px;background:var(--btn);color:var(--acx);font-size:15px;font-weight:700;cursor:pointer;margin-top:12px;font-family:inherit;box-shadow:0 8px 18px rgba(14,159,142,.22);transition:transform .1s,opacity .15s}
+.btn:active{transform:scale(.98)}.btn:hover{opacity:.93}
+.btn.sec{background:var(--card);color:var(--tx);border:1.5px solid var(--bd);box-shadow:none}
+.btn.sm{width:auto;height:38px;padding:0 16px;font-size:13px;margin:0}
+.res{text-align:center;margin-top:18px;padding-top:18px;border-top:1px dashed var(--bd)}
+.res b{font-size:54px;font-weight:300;display:block;letter-spacing:-.03em;background:var(--num);-webkit-background-clip:text;background-clip:text;color:transparent}
+.res small{color:var(--mut)}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600;margin-top:8px;border:1.5px solid currentColor}
+.hidden{display:none !important}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+td{padding:10px 0;border-bottom:1px dashed var(--bd);font-size:14px;color:var(--mut);vertical-align:top}td:last-child{text-align:right;font-weight:600;color:var(--tx)}
+tr.tot td{font-size:16px;color:var(--tx)}tr:last-child td{border-bottom:0}
+.note{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.55}
+h2{font-size:17px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+ol,ul{padding-left:20px;margin:8px 0;font-size:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--tx);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
+.chip i{width:8px;height:8px;border-radius:50%;display:block}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.dcard{border-left:4px solid var(--cc,var(--bd));padding-left:14px;margin-top:16px}
+.bd{display:inline-block;padding:3px 11px;border-radius:99px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,transparent)}
+.bd.fill{background:var(--cc);color:#fff}
+.dname{font-size:22px;font-weight:700;margin:6px 0 0;letter-spacing:-.02em}
+.sub{display:flex;gap:2px;background:var(--soft);border-radius:99px;padding:4px;margin-bottom:6px}
+.sub button{flex:1;padding:9px;border:0;background:none;color:var(--mut);border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.sub button.on{background:var(--card);color:var(--ac);box-shadow:0 2px 8px rgba(15,70,70,.1)}
+.fc{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;border-radius:22px;background:linear-gradient(135deg,var(--acs),var(--soft));font-size:18px;font-weight:500;cursor:pointer;white-space:pre-wrap;margin-top:12px}
+.li{padding:12px 0;border-bottom:1px dashed var(--bd)}
+.li small{color:var(--mut);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.li div{white-space:pre-wrap}.li .a{color:var(--mut);margin-top:2px}
+.li button{border:0;background:none;color:var(--mut);font-size:12px;cursor:pointer;padding:4px 0;font-family:inherit}
+.mt{background:var(--soft);border-radius:16px;padding:10px;min-width:0}.mt b{font-size:22px;font-weight:500;display:block}
+.dv{font-size:18px;font-weight:600;padding-top:10px;font-variant-numeric:tabular-nums}
+.name{font-size:26px;font-weight:700;margin:0;letter-spacing:-.02em}
+.sg{margin-top:4px;font-size:13px;color:var(--ac);font-weight:600}
+.warn{color:var(--warn);font-size:12px;margin-top:8px}
+.proc{margin-top:14px;padding:13px 15px;background:var(--acs);border-radius:16px;font-size:14px}
+.cc{margin-top:14px;font-size:13px;color:var(--mut)}.cc b{color:var(--tx);font-weight:700}.cc div{margin-top:6px}
+.pd{font-size:13px;color:var(--mut);margin:10px 0}
+.pl{display:flex;flex-wrap:wrap;gap:6px}
+.pl button{padding:8px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--tx);font-size:13px;cursor:pointer;font-family:inherit}
+.pl button.on{background:var(--acs);border-color:var(--ac);color:var(--ac);font-weight:700}
+details{margin-top:16px}summary{cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+
+.nv{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;gap:0;margin:0;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--bd);overflow:visible}
+.nv button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:14px;font-size:10.5px;font-weight:600;background:none;box-shadow:none;color:var(--mut)}
+.nv button svg{width:22px;height:22px}
+.nv button.on{background:var(--acs);color:var(--ac);box-shadow:none}
+.sn{background:var(--soft);border-radius:18px;padding:5px;gap:4px;border:1px solid var(--bd)}
+.sn button{flex:1;background:none;border:0;border-radius:14px;padding:11px 12px;color:var(--mut);font-size:13.5px;font-weight:600;white-space:nowrap}
+.sn button.on{background:var(--card);color:var(--ac);border:0;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+main{padding-bottom:108px}
+.lg svg{display:block}
+.tg{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header class="hd"><div class="lg"><svg viewBox="0 0 24 24" width="27" height="27" fill="#fff"><ellipse cx="5.2" cy="11" rx="2.1" ry="2.7"/><ellipse cx="9.4" cy="6.3" rx="2.1" ry="2.9"/><ellipse cx="14.6" cy="6.3" rx="2.1" ry="2.9"/><ellipse cx="18.8" cy="11" rx="2.1" ry="2.7"/><ellipse cx="12" cy="16.3" rx="6.2" ry="5"/><path d="M12 13.7v4.9M9.8 16.2h4.4" stroke="#0e9f8e" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg></div><div><div class="ht">VetGuardia</div><div class="hs">Clínica · laboratorio · estudio</div></div><button class="tg" onclick="th2()" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button></header>
+<nav class="nv" id="nv"></nav>
+<nav class="sn hidden" id="sn"></nav>
+
+<section id="p1">
+<div class="card">
+<div class="row">
+<div><label>Medición</label><select id="tipo" onchange="refRange()"><option value="fc">Cardiaca (lpm)</option><option value="fr">Respiratoria (rpm)</option></select></div>
+<div><label>Especie</label><select id="esp" onchange="refRange()"><option value="perro">Perro</option><option value="gato">Gato</option></select></div>
+</div>
+<div class="big" id="cron">15</div>
+<button class="btn" id="go" onclick="iniciar()">Iniciar 15 s</button>
+<label>Latidos / respiraciones contadas</label>
+<input id="cont" type="number" inputmode="numeric" min="0" placeholder="Ej: 12" oninput="calcF()">
+<div class="res hidden" id="resF"><small>Resultado (× 4)</small><b id="rv"></b><span id="ru"></span><br><span class="tag" id="rt"></span></div>
+<p class="note" id="ref"></p>
+</div>
+</section>
+
+<section id="p2" class="hidden">
+<div class="card">
+<div class="row">
+<div><label>Paciente</label><select id="cat" onchange="preset()"><option value="60">Perro pequeño</option><option value="40">Perro grande</option><option value="50">Gato</option></select></div>
+<div><label>Peso (kg)</label><input id="peso" type="number" inputmode="decimal" min="0" step="0.1" oninput="calcL()"></div>
+</div>
+<div class="row">
+<div><label>Mantenimiento (40–60 ml/kg/día)</label><input id="fm" type="number" inputmode="decimal" value="60" oninput="calcL()"></div>
+<div><label>Deshidratación (%)</label><input id="des" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="0" oninput="calcL()"></div>
+</div>
+<div class="row">
+<div><label>Episodios de vómito</label><input id="vom" type="number" inputmode="numeric" min="0" value="0" oninput="calcL()"></div>
+<div><label>Episodios de diarrea</label><input id="dia" type="number" inputmode="numeric" min="0" value="0" oninput="calcL()"></div>
+</div>
+<div class="row">
+<div><label>Pérdida por episodio (ml/kg)</label><input id="pe" type="number" inputmode="decimal" value="5" oninput="calcL()"></div>
+<div><label>Equipo de venoclisis</label><select id="eq" onchange="calcL()"><option value="60">Microgotero (60 gts/ml)</option><option value="10">Macrogotero (10 gts/ml)</option><option value="15">Macrogotero (15 gts/ml)</option><option value="20">Macrogotero (20 gts/ml)</option></select></div>
+</div>
+<table id="tb" class="hidden">
+<tr><td>Mantenimiento</td><td id="o1"></td></tr>
+<tr><td>Rehidratación (kg × % × 10)</td><td id="o2"></td></tr>
+<tr><td>Vómito + diarrea</td><td id="o3"></td></tr>
+<tr class="tot"><td>Total en 24 h</td><td id="o4"></td></tr>
+<tr><td>ml/hora (÷ 24)</td><td id="o5"></td></tr>
+<tr><td>ml/minuto (÷ 60)</td><td id="o6"></td></tr>
+<tr class="tot"><td>Gotas/minuto</td><td id="o7"></td></tr>
+<tr class="tot"><td>1 gota cada</td><td id="o8"></td></tr>
+</table>
+<p class="note">Todo el total se reparte en 24 h. Herramienta de apoyo para estudio: confirma siempre con tu docente o el clínico a cargo.</p>
+</div>
+</section>
+
+<section id="p3" class="hidden">
+<div class="card">
+<div><label>Especie</label><select id="bsp"><option>Perro</option><option>Gato</option></select></div>
+<label>5 medidas (mmHg) · desmarca la que se tomó con movimiento</label>
+<div class="row" style="align-items:center;margin-top:8px"><div style="flex:0 0 22px;color:var(--mut);font-size:13px">1</div><input id="ps0" type="number" inputmode="numeric" placeholder="Sistólica" oninput="calcP()"><input id="pd0" type="number" inputmode="numeric" placeholder="Diastólica" oninput="calcP()"><label style="flex:0 0 44px;margin:0;display:flex;align-items:center;justify-content:center"><input id="pu0" type="checkbox" checked onchange="calcP()" style="width:20px;height:20px;accent-color:var(--gr)"></label></div><div class="row" style="align-items:center;margin-top:8px"><div style="flex:0 0 22px;color:var(--mut);font-size:13px">2</div><input id="ps1" type="number" inputmode="numeric" placeholder="Sistólica" oninput="calcP()"><input id="pd1" type="number" inputmode="numeric" placeholder="Diastólica" oninput="calcP()"><label style="flex:0 0 44px;margin:0;display:flex;align-items:center;justify-content:center"><input id="pu1" type="checkbox" checked onchange="calcP()" style="width:20px;height:20px;accent-color:var(--gr)"></label></div><div class="row" style="align-items:center;margin-top:8px"><div style="flex:0 0 22px;color:var(--mut);font-size:13px">3</div><input id="ps2" type="number" inputmode="numeric" placeholder="Sistólica" oninput="calcP()"><input id="pd2" type="number" inputmode="numeric" placeholder="Diastólica" oninput="calcP()"><label style="flex:0 0 44px;margin:0;display:flex;align-items:center;justify-content:center"><input id="pu2" type="checkbox" checked onchange="calcP()" style="width:20px;height:20px;accent-color:var(--gr)"></label></div><div class="row" style="align-items:center;margin-top:8px"><div style="flex:0 0 22px;color:var(--mut);font-size:13px">4</div><input id="ps3" type="number" inputmode="numeric" placeholder="Sistólica" oninput="calcP()"><input id="pd3" type="number" inputmode="numeric" placeholder="Diastólica" oninput="calcP()"><label style="flex:0 0 44px;margin:0;display:flex;align-items:center;justify-content:center"><input id="pu3" type="checkbox" checked onchange="calcP()" style="width:20px;height:20px;accent-color:var(--gr)"></label></div><div class="row" style="align-items:center;margin-top:8px"><div style="flex:0 0 22px;color:var(--mut);font-size:13px">5</div><input id="ps4" type="number" inputmode="numeric" placeholder="Sistólica" oninput="calcP()"><input id="pd4" type="number" inputmode="numeric" placeholder="Diastólica" oninput="calcP()"><label style="flex:0 0 44px;margin:0;display:flex;align-items:center;justify-content:center"><input id="pu4" type="checkbox" checked onchange="calcP()" style="width:20px;height:20px;accent-color:var(--gr)"></label></div>
+<div class="res hidden" id="resP"><small>Presión arterial</small><b id="pv"></b><span class="tag" id="pt"></span><br><small id="pm"></small></div>
+<label>Saturación de oxígeno SpO₂ (%)</label>
+<input id="spo" type="number" inputmode="numeric" min="0" max="100" oninput="calcS()">
+<div class="res hidden" id="resS"><b id="sv"></b><span class="tag" id="st"></span></div>
+<p class="note">Promedia 5 medidas consistentes (muchos protocolos descartan la primera). Presión sistólica (perro y gato): &lt;90 hipotensión; 90–139 normotenso; 140–159 prehipertenso; 160–179 hipertenso; ≥180 hipertensión severa. SpO₂: ≥95 % normal; 90–94 % leve; &lt;90 % hipoxemia. Valores de referencia generales.</p>
+</div>
+</section>
+<section id="p4" class="hidden">
+<div class="card">
+<div class="row"><div><label>Peso (kg)</label><input id="fp" type="number" inputmode="decimal" min="0" step="0.1" oninput="calcD()"></div><div><label>Especie</label><select id="fsp" onchange="calcD()"><option value="d">Perro</option><option value="g">Gato</option></select></div></div>
+<label>Categoría</label>
+<div class="chips" id="chips"></div>
+<label>Fármaco</label>
+<select id="fd" onchange="fdChg()"></select>
+<div class="row" style="margin-top:8px;align-items:center"><button class="btn sec sm" id="fstar" style="flex:none" onclick="fstarT()">☆ Marcar como mío</button><input id="fbr" placeholder="Mi marca (ej. Fynacol)" oninput="fbrS()"></div>
+<div id="cwrap"><label id="clab">Concentración del frasco (mg/ml) · opcional</label>
+<input id="fc" type="number" inputmode="decimal" min="0" step="any" oninput="calcD()"></div>
+<div class="dcard" id="dc"><span class="bd" id="bad"></span><div class="dname" id="dnm"></div></div>
+<table id="tbd" class="hidden">
+<tr><td>Dosis</td><td id="d1"></td></tr>
+<tr><td>Frecuencia</td><td id="d2"></td></tr>
+<tr class="tot"><td>Cantidad</td><td id="d3"></td></tr>
+<tr class="tot" id="rml"><td>Volumen a aplicar</td><td id="d4"></td></tr>
+</table>
+<p class="note" id="dn"></p>
+<p class="note">Los nombres comerciales son de referencia (marcas de origen); en tu país pueden cambiar, como Fynacol para la flunixina. Usa siempre la concentración de tu frasco.</p>
+<p class="note">Dosis tomadas de tus apuntes; revísalas antes de usar. Herramienta de apoyo para estudio: confirma siempre con tu docente o el clínico a cargo.</p>
+</div>
+</section>
+<section id="p5" class="hidden">
+<div class="card">
+<div class="sub"><button id="s1b" class="on" onclick="sm(1)">Añadir</button><button id="s2b" onclick="sm(2)">Leer</button><button id="s3b" onclick="sm(3)">Repasar</button></div>
+<label>Tema</label>
+<select id="stt" onchange="stF()"></select>
+<div id="s1">
+<label>Tema de la tarjeta</label><input id="at" list="tl" placeholder="Ej: Antibióticos"><datalist id="tl"></datalist>
+<label>Pregunta o concepto</label><textarea id="aq" placeholder="Ej: ¿Dosis de amoxicilina?"></textarea>
+<label>Respuesta o explicación</label><textarea id="aa"></textarea>
+<button class="btn" onclick="addC()">Guardar tarjeta</button>
+<p class="note" id="am"></p>
+<label>Respaldo</label>
+<textarea id="bk" placeholder="Aquí aparece tu respaldo, o pega uno para cargarlo"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="bkGet()">Generar respaldo</button><button class="btn sec sm" onclick="bkSet()">Cargar respaldo</button></div>
+<p class="note">Las tarjetas se guardan en este navegador. Usa el respaldo para pasarlas a otro dispositivo.</p>
+</div>
+<div id="s2" class="hidden"><div id="lst"></div></div>
+<div id="s3" class="hidden">
+<div class="note" id="pg"></div>
+<div class="fc" id="fcd" onclick="flip()"></div>
+<div class="row" id="fb" style="margin-top:10px"><button class="btn sec" onclick="nxt(false)">Repasar otra vez</button><button class="btn" onclick="nxt(true)">Lo sé</button></div>
+</div>
+</div>
+</section>
+<section id="p6" class="hidden">
+<div class="card">
+<div class="sub"><button id="n1b" class="on" onclick="an(1)">Protocolos</button><button id="n2b" onclick="an(2)">Cirugía</button></div>
+<div id="n1">
+<div class="row"><div><label>Peso (kg)</label><input id="ap" type="number" inputmode="decimal" min="0" step="0.1" oninput="calcA()"></div>
+<div><label>Especie</label><select id="ape" onchange="calcA()"><option value="0">Perro</option><option value="1">Gato</option></select></div></div>
+<label>Protocolo</label><select id="apr" onchange="buildA()"></select>
+<div id="aout"></div>
+<p class="note">Dosis tomadas de guías (AAHA 2020, Merck Veterinary Manual y fichas de producto). Los ejemplos de arriba son orientativos: ajusta al estado del paciente. Escribe la concentración de tu frasco una vez y quedará guardada en este navegador. Fluidos durante la cirugía: 5 ml/kg/h en perros y 3–5 ml/kg/h en gatos, si no hay contraindicación.</p>
+</div>
+<div id="n2" class="hidden">
+<div class="big" id="zt">00:00</div>
+<div class="row"><button class="btn" id="zgo" onclick="ztg()">Iniciar</button><button class="btn sec" onclick="zrs()">Reiniciar</button></div>
+<div class="row"><div><label>Alertar cada</label><select id="ziv" onchange="zci()"><option value="120">2 min</option><option value="180">3 min</option><option value="300" selected>5 min</option><option value="600">10 min</option></select></div>
+<div><label>Próxima toma</label><div class="dv" id="znx">05:00</div></div></div>
+<div class="tag hidden" id="zal" style="color:var(--warn);display:block;text-align:center;padding:10px;margin-top:12px">Toma constantes ahora</div>
+<div class="row"><div><label>FC (lpm)</label><input id="zfc" type="number" inputmode="numeric"></div><div><label>FR (rpm)</label><input id="zfr" type="number" inputmode="numeric"></div><div><label>SpO₂ (%)</label><input id="zsp" type="number" inputmode="numeric"></div></div>
+<div class="row"><div><label>PAS (mmHg)</label><input id="zpa" type="number" inputmode="numeric"></div><div><label>Temp (°C)</label><input id="ztp" type="number" inputmode="decimal" step="0.1"></div></div>
+<button class="btn" onclick="zrg()">Registrar constantes</button>
+<p class="note" id="zer" style="color:var(--warn)"></p>
+<div class="row" style="margin-top:12px"><div class="mt"><label style="margin:0">FC</label><b id="zv0">—</b><svg id="zs0" viewBox="0 0 100 30" width="100%" height="34"></svg></div><div class="mt"><label style="margin:0">FR</label><b id="zv1">—</b><svg id="zs1" viewBox="0 0 100 30" width="100%" height="34"></svg></div><div class="mt"><label style="margin:0">SpO₂</label><b id="zv2">—</b><svg id="zs2" viewBox="0 0 100 30" width="100%" height="34"></svg></div></div>
+<table><thead><tr><td>Min</td><td>FC</td><td>FR</td><td>SpO₂</td><td>PAS</td><td>Temp</td></tr></thead><tbody id="zlg"></tbody></table>
+<p class="note">Referencia en rojo: SpO₂ menor de 95 %, PAS menor de 90, FC fuera de 60–180. Valores generales.</p>
+</div>
+</div>
+</section>
+<section id="l_p1"><div class="card">
+<label>Perfil</label><div class="chips" id="l_pch"></div><div class="pd" id="l_pdsc"></div><div class="pl" id="l_pls"></div><select id="l_sel" class="hidden"></select>
+<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--bd)"><p class="name" id="l_nm"></p><div class="sg" id="l_sg"></div><div class="warn hidden" id="l_wn">⚠ Dato poco legible en el original. Verifícalo.</div></div>
+<table>
+<tr><td>Longitud de onda</td><td id="l_a1"></td></tr>
+<tr><td>Reactivo</td><td id="l_a2"></td></tr>
+<tr><td>Muestra</td><td id="l_a3"></td></tr>
+<tr><td>Temperatura</td><td id="l_a4"></td></tr>
+</table>
+<div class="proc" id="l_pr"></div>
+<div class="cc"><div id="l_c1"></div><div id="l_c2"></div><div id="l_c3"></div><div id="l_c4"></div></div>
+<label>Número de tubos (incluye blanco y estándar)</label>
+<input id="l_nt" type="number" inputmode="numeric" min="1" value="1" oninput="mix()">
+<table id="l_mx"></table>
+<p class="note">Confirma siempre con el inserto del reactivo. Los conceptos son un repaso general.</p>
+</div></section>
+<section id="l_p2" class="hidden">
+<div class="card"><h2>Globulinas y relación A/G</h2>
+<div class="row"><div><label>Proteínas totales</label><input id="l_pt" type="number" inputmode="decimal" oninput="gl()"></div><div><label>Albúmina</label><input id="l_al" type="number" inputmode="decimal" oninput="gl()"></div></div>
+<div class="big" id="l_gr"></div></div>
+<div class="card"><h2>Urea a BUN</h2>
+<label>Urea (resultado ÷ 2,14)</label><input id="l_ur" type="number" inputmode="decimal" oninput="bu()">
+<div class="big" id="l_br"></div></div>
+<div class="card"><h2>UPC en orina</h2>
+<div class="row"><div><label>Proteína orina</label><input id="l_up" type="number" inputmode="decimal" oninput="upc()"></div><div><label>Creatinina leída (antes de × 25)</label><input id="l_uc" type="number" inputmode="decimal" oninput="upc()"></div></div>
+<label>Especie</label><select id="l_ue" onchange="upc()"><option value="0.5">Perro</option><option value="0.4">Gato</option></select>
+<div class="big" id="l_ur2"></div><div class="note" style="text-align:center" id="l_ui"></div>
+<p class="note">Creatinina urinaria = lectura × 25 (dilución 2 µl + 48 µl de agua). UPC = proteína ÷ creatinina. Referencia general: &lt;0,2 no proteinúrico.</p></div>
+<div class="card"><h2>Conversión de unidades</h2>
+<label>g/dL</label><input id="l_cg" type="number" inputmode="decimal" oninput="cv()">
+<div class="note" id="l_cr"></div>
+<p class="note">1 g/dL = 10 g/L = 1000 mg/dL. 1 L = 10 dL.</p></div>
+</section>
+<section id="l_p3" class="hidden">
+<div class="card"><h2>Bilirrubina</h2>
+<p class="note" style="margin-top:0">Tubos y reactivos</p>
+<ul><li>Blanco de muestra (BM): 1250 µl de agua destilada</li><li>Bil. directa (BD): 1250 µl de agua destilada</li><li>Bil. total (BT): 1250 µl de reactivo A</li></ul>
+<ul><li>BM: agregar 100 µl de reactivo B</li><li>BD: agregar 100 µl de reactivo D</li><li>BT: agregar 100 µl de reactivo D</li></ul>
+<ol><li>Agregar 100 µl de muestra en todos los tubos.</li><li>Incubar 5 min a temperatura ambiente.</li><li>Leer: blanco de agua, blanco de muestra y muestra (BD); luego blanco de agua, blanco de muestra y muestra (BT).</li></ol></div>
+<div class="card"><h2>Estandarizar (ejemplo: urea)</h2>
+<ul><li>Tubo para BR: R1 400 µl + R2 100 µl. Incubar 1 min.</li><li>Tubo para estandarizar: 5 µl del estándar.</li><li>Leer (calibrar).</li></ul></div>
+<div class="card"><h2>UPC orina</h2>
+<ul><li>Proteína: R1 500 µl + muestra 10 µl, temperatura ambiente. Incubar 5 min y leer.</li><li>Creatinina: R1 400 µl + R2 100 µl, muestra 2 µl + 48 µl de agua destilada, 37 °C. Incubar 30 s sin muestra, luego añadir y medir. El resultado se multiplica × 25.</li></ul></div>
+</section>
+<section id="nb" class="hidden"><div class="card">
+<h2>Cámara de Neubauer</h2>
+<label>Qué vas a contar</label>
+<select id="nbt" onchange="nbB()"><option value="0">Leucocitos · 4 cuadrantes grandes</option><option value="1">Leucocitos · 9 cuadrantes grandes</option><option value="2">Eritrocitos · 5 cuadros pequeños</option><option value="3">Plaquetas · cuadro central completo</option><option value="4">Plaquetas · 5 cuadros pequeños</option><option value="5">Líquido sin diluir · 9 cuadrantes</option><option value="6">Personalizado</option></select>
+<div id="nbpad" style="margin-top:16px;text-align:center">
+<div class="note" style="margin:0 0 8px" id="nbpl"></div>
+<button id="nbp" onpointerdown="nbTap(event)" style="width:100%;height:210px;border:0;border-radius:20px;background:var(--ac);color:var(--acx);font-size:84px;font-weight:200;font-family:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;letter-spacing:-.03em">0</button>
+<div class="row" style="margin-top:10px"><button class="btn sec" style="margin:0" onclick="nbUndo()">−1</button><button class="btn" style="margin:0;flex:2" id="nbnx" onclick="nbNext()">Siguiente cuadro</button></div>
+<div class="row" style="margin-top:10px"><button class="btn sec" style="margin:0" onclick="nbPrev()">← Cuadro anterior</button><button class="btn sec" style="margin:0" onclick="nbClr()">Borrar este cuadro</button></div>
+<div class="row" style="margin-top:10px;align-items:center"><button class="btn sec sm" id="nbrb" style="flex:none" onclick="nbRst()">Reiniciar todo</button><label style="margin:0;display:flex;align-items:center;gap:8px;justify-content:flex-end;text-transform:none;letter-spacing:0;font-size:13px"><input id="nbsn" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--gr)"> Sonido</label></div>
+<p class="note" style="margin-top:10px">Toca el botón grande cada vez que veas una célula. «Borrar este cuadro» pone a cero solo el cuadro actual para recontarlo; «Cuadro anterior» vuelve al anterior para corregirlo; «Reiniciar todo» borra todos los cuadros. En PC: espacio suma, Retroceso resta, Supr borra el cuadro, N avanza y ← retrocede.</p>
+</div>
+<label id="nbl">Células contadas por cuadro</label>
+<div id="nbf" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px"></div>
+<div class="row"><div><label>Dilución (1 : X)</label><input id="nbd" type="number" inputmode="decimal" oninput="nbC()"></div><div><label>Área contada (mm²)</label><input id="nba" type="number" inputmode="decimal" step="any" oninput="nbC()"></div></div>
+<label>Segundo lado de la cámara · total contado (opcional)</label><input id="nbs2" type="number" inputmode="decimal" min="0" oninput="nbC()">
+<details><summary>Calcular la dilución</summary><div class="row" style="margin-top:8px"><input id="nbda" type="number" inputmode="decimal" placeholder="Muestra (µl)" oninput="nbDl()"><input id="nbdb" type="number" inputmode="decimal" placeholder="Diluyente (µl)" oninput="nbDl()"></div><div class="note" id="nbdr"></div><button class="btn sec sm" style="margin-top:8px" onclick="nbDu()">Usar esta dilución</button></details>
+<div id="nbx"><label>Eritrocitos nucleados por 100 leucocitos (opcional)</label><input id="nbn" type="number" inputmode="decimal" oninput="nbC()"></div>
+<div class="res hidden" id="nbr"><small>Concentración</small><b id="nbv"></b><span class="tag" id="nbu" style="color:var(--gr)"></span><div class="note" id="nbc" style="margin-top:10px"></div></div>
+<div class="note" id="nbtp"></div>
+<details><summary>Procedimiento paso a paso</summary><ol><li>Mezcla bien la muestra con el diluyente.</li><li>Cubre la cámara con el cubreobjetos y llena ambos lados por capilaridad (unos 10 µl), sin burbujas ni desbordar.</li><li>Espera a que las células sedimenten: 2–3 min en leucocitos y eritrocitos; 10–15 min en plaquetas, en cámara húmeda.</li><li>Enfoca a 10× para leucocitos y a 40× para eritrocitos y plaquetas.</li><li>Cuenta las células que tocan los bordes superior e izquierdo y no las del inferior y derecho.</li><li>Cuenta los dos lados y promedia. Si difieren mucho, vuelve a llenar y recuenta.</li><li>Calcula: células/µL = células contadas × dilución ÷ (área contada en mm² × 0,1 mm de profundidad).</li></ol></details>
+</div></section>
+<section id="hm" class="hidden"><div class="card">
+<h2>Hematología</h2>
+<p class="note" style="margin-top:2px">Orientación para estudio basada en conocimiento general de hematología veterinaria. No es un diagnóstico.</p>
+<div class="row"><div><label>Especie</label><select id="h_sp" onchange="hmS()"><option value="3">Perro</option><option value="4">Gato</option></select></div>
+<div><label>Diferencial en</label><select id="h_md" onchange="hmC()"><option value="p">Porcentaje (%)</option><option value="a">Absoluto (×10³/µL)</option></select></div></div>
+<label>Serie roja</label>
+<div class="row"><input id="h_hto" type="number" inputmode="decimal" placeholder="Hto (%)" oninput="hmC()"><input id="h_vcm" type="number" inputmode="decimal" placeholder="VCM (fL)" oninput="hmC()"><input id="h_chcm" type="number" inputmode="decimal" placeholder="CHCM" oninput="hmC()"></div>
+<div class="row" style="margin-top:8px"><input id="h_ret" type="number" inputmode="decimal" placeholder="Reticulocitos ×10³/µL" oninput="hmC()"><input id="h_rth" type="number" inputmode="decimal" value="60" title="Umbral de regeneración" oninput="hmC()"></div>
+<p class="note" style="margin-top:6px">El segundo campo es el umbral de regeneración en ×10³/µL (80 en perros y 60 en gatos).</p>
+<label>Serie blanca</label>
+<div class="row"><input id="h_wbc" type="number" inputmode="decimal" placeholder="Leucocitos ×10³/µL" oninput="hmC()"><input id="h_neu" type="number" inputmode="decimal" placeholder="Neutrófilos seg." oninput="hmC()"></div>
+<div class="row" style="margin-top:8px"><input id="h_ban" type="number" inputmode="decimal" placeholder="Bandas" oninput="hmC()"><input id="h_lin" type="number" inputmode="decimal" placeholder="Linfocitos" oninput="hmC()"></div>
+<div class="row" style="margin-top:8px"><input id="h_mon" type="number" inputmode="decimal" placeholder="Monocitos" oninput="hmC()"><input id="h_eos" type="number" inputmode="decimal" placeholder="Eosinófilos" oninput="hmC()"></div>
+<label>Plaquetas</label>
+<input id="h_plt" type="number" inputmode="decimal" placeholder="×10³/µL" oninput="hmC()">
+<details><summary>Rangos de referencia (editables)</summary><div id="h_rg"></div><p class="note">Rangos generales. Usa los de tu laboratorio o analizador si los tienes.</p></details>
+<div id="h_out"></div>
+</div></section>
+<section id="dzs" class="hidden"><div class="card">
+<h2>Protocolos por enfermedad</h2>
+<p class="note" style="margin-top:2px">Orientativos, para estudio. Usan las dosis verificadas de la lista de fármacos.</p>
+<div class="row"><div><label>Peso (kg)</label><input id="dzw" type="number" inputmode="decimal" min="0" step="0.1" oninput="dzC()"></div><div><label>Especie</label><select id="dzsp" onchange="dzB()"><option value="d">Perro</option><option value="g">Gato</option></select></div></div>
+<label>Enfermedad o situación</label><select id="dzsel" onchange="dzB()"></select>
+<div class="proc" id="dznt"></div>
+<div id="dzout"></div>
+<p class="note">Escribe la concentración de tu frasco una vez y quedará guardada en este navegador. Los protocolos no sustituyen el criterio del médico a cargo: confirma cada uno con tu docente.</p>
+</div></section>
+</main>
+
+<script>
+
+var tm=null;
+function $(i){return document.getElementById(i)}
+var G=[["Constantes",[["Frecuencia","p1"],["Presión y SpO₂","p3"]]],["Fluidos",[["Fluidos","p2"]]],["Fármacos",[["Lista","p4"],["Por enfermedad","dzs"]]],["Anestesia",[["Anestesia","p6"]]],["Laboratorio",[["Pruebas","l_p1"],["Cálculos","l_p2"],["Neubauer","nb"],["Hematología","hm"],["Protocolos","l_p3"]]],["Estudio",[["Estudio","p5"]]]];
+function th(t){document.documentElement.setAttribute("data-theme",t);lss("vct",t)}
+function th2(){th(document.documentElement.getAttribute("data-theme")=="light"?"dark":"light")}
+function go(g,v){v=v||0;
+var GI={"Constantes": "<path d=\"M3 12h4l2-5 4 10 2-5h6\"/>", "Fluidos": "<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/>", "Fármacos": "<g transform=\"rotate(-40 12 12)\"><rect x=\"2.5\" y=\"8.5\" width=\"19\" height=\"7\" rx=\"3.5\"/><path d=\"M12 8.5v7\"/></g>", "Anestesia": "<circle cx=\"12\" cy=\"13.5\" r=\"7\"/><path d=\"M12 13.5V9.5M9.5 3h5\"/>", "Laboratorio": "<path d=\"M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3\"/>", "Estudio": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13\"/>"};
+$("nv").innerHTML=G.map(function(x,i){return '<button class="'+(i==g?"on":"")+'" onclick="go('+i+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+GI[x[0]]+"</svg>"+x[0]+"</button>"}).join("");
+var vs=G[g][1];$("sn").classList.toggle("hidden",vs.length<2);
+$("sn").innerHTML=vs.map(function(x,j){return '<button class="'+(j==v?"on":"")+'" onclick="go('+g+','+j+')">'+x[0]+"</button>"}).join("");
+G.forEach(function(x){x[1].forEach(function(y){$(y[1]).classList.toggle("hidden",y[1]!=vs[v][1])})})}
+var R={fc:{perro:[60,140],gato:[140,220]},fr:{perro:[10,30],gato:[20,30]}};
+function refRange(){var t=$("tipo").value,e=$("esp").value,r=R[t][e];
+var X={fc:{perro:" Perros pequeños y toy hasta 160 lpm, cachorros hasta 220. Los grandes y atléticos pueden estar cerca de 60.",gato:" En casa pueden estar más bajos (100–160 lpm); en consulta suben por estrés."},fr:{perro:" En reposo, más de 30–40 rpm es motivo de alerta; algunos perros sanos llegan a 12.",gato:" En reposo, más de 40 rpm es motivo de alerta."}};
+$("ref").textContent="Referencia en reposo: "+r[0]+"–"+r[1]+" "+(t=="fc"?"lpm":"rpm")+"."+X[t][e];calcF()}
+function iniciar(){
+if(tm){clearInterval(tm);tm=null;$("cron").textContent="15";$("go").textContent="Iniciar 15 s";return}
+var t=15;$("cron").textContent=t;$("go").textContent="Detener";
+tm=setInterval(function(){t--;$("cron").textContent=t;
+if(t<=0){clearInterval(tm);tm=null;$("go").textContent="Iniciar 15 s";$("cron").textContent="¡Ya!";
+try{if(navigator.vibrate)navigator.vibrate([300,100,300]);var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop()},400)}catch(e){}
+$("cont").focus()}},1000)}
+function calcF(){
+var v=parseFloat($("cont").value);
+if(isNaN(v)){$("resF").classList.add("hidden");return}
+var x=v*4,r=R[$("tipo").value][$("esp").value],u=$("tipo").value=="fc"?"lpm":"rpm";
+$("resF").classList.remove("hidden");$("rv").textContent=x;$("ru").textContent=u;
+var t=$("rt");
+if(x<r[0]){t.textContent="Por debajo del rango";t.style.color="var(--warn)"}
+else if(x>r[1]){t.textContent="Por encima del rango";t.style.color="var(--warn)"}
+else{t.textContent="Dentro del rango";t.style.color="var(--ok)"}}
+function preset(){$("fm").value=$("cat").value;calcL()}
+function calcL(){
+var p=parseFloat($("peso").value);
+if(isNaN(p)||p<=0){$("tb").classList.add("hidden");return}
+var m=p*(parseFloat($("fm").value)||0),
+d=p*(parseFloat($("des").value)||0)*10,
+c=p*(parseFloat($("pe").value)||0)*((parseInt($("vom").value)||0)+(parseInt($("dia").value)||0)),
+tot=m+d+c,h=tot/24,mn=h/60,g=mn*parseFloat($("eq").value);
+$("tb").classList.remove("hidden");
+$("o1").textContent=Math.round(m)+" ml";$("o2").textContent=Math.round(d)+" ml";$("o3").textContent=Math.round(c)+" ml";
+$("o4").textContent=Math.round(tot)+" ml";$("o5").textContent=h.toFixed(1)+" ml/h";$("o6").textContent=mn.toFixed(2)+" ml/min";
+$("o7").textContent=g.toFixed(1)+" gts/min";
+$("o8").textContent=g>0?(60/g).toFixed(1)+" s":"—"}
+function setTag(id,txt,bad){var t=$(id);t.textContent=txt;t.style.color=bad?"var(--warn)":"var(--ok)"}
+function calcP(){
+var S=[],D=[];
+for(var i=0;i<5;i++){if(!$("pu"+i).checked)continue;var s=parseFloat($("ps"+i).value),d=parseFloat($("pd"+i).value);if(!isNaN(s)){S.push(s);if(!isNaN(d))D.push(d)}}
+if(!S.length){$("resP").classList.add("hidden");return}
+var av=function(a){return a.reduce(function(x,y){return x+y},0)/a.length},s=av(S),d=D.length?av(D):NaN;
+$("resP").classList.remove("hidden");
+$("pv").textContent=Math.round(s)+(isNaN(d)?"":"/"+Math.round(d));
+var t=s<90?"Hipotensión":s<140?"Normotenso":s<160?"Prehipertenso":s<180?"Hipertenso":"Hipertensión severa";
+setTag("pt",t,s<90||s>=140);
+var mn=Math.min.apply(0,S),mx=Math.max.apply(0,S),h="Promedio de "+S.length+" medida"+(S.length>1?"s":"");
+if(!isNaN(d))h+=" · PAM aprox. "+Math.round(d+(s-d)/3)+" mmHg";
+if(S.length>1&&(mx-mn)/s>0.2)h+=" · Varían más de 20 %: considera descartar la medida con movimiento";
+$("pm").textContent=h}
+function calcS(){
+var v=parseFloat($("spo").value);
+if(isNaN(v)){$("resS").classList.add("hidden");return}
+$("resS").classList.remove("hidden");$("sv").textContent=v+" %";
+setTag("st",v>=95?"Normal":v>=90?"Levemente baja":"Hipoxemia",v<95)}
+
+var D=[
+["Antibióticos","Amoxicilina (Clamoxyl)",[10,20,"mg","cada 8–12 h VO",""],[10,20,"mg","cada 8–12 h VO",""],""],
+["Antibióticos","Ciprofloxacina (Ciprobay)",[20,25,"mg","cada 24 h VO","Mejor usar enrofloxacina o marbofloxacina: su biodisponibilidad oral es variable."],null,"No se recomienda en gatos."],
+["Antibióticos","Enrofloxacina (Baytril)",[5,20,"mg","cada 24 h","Evitar en cachorros en crecimiento."],[5,5,"mg","cada 24 h","No superar 5 mg/kg/día en gatos: riesgo de retinopatía y ceguera."],""],
+["Antibióticos","Marbofloxacina (Marbocyl)",[2.75,5.5,"mg","cada 24 h VO","Evitar en cachorros en crecimiento."],[2.75,5.5,"mg","cada 24 h VO","Evitar en cachorros en crecimiento."],""],
+["Antibióticos","Gentamicina (Garamicina)",[10,14,"mg","cada 24 h IM/IV/SC",""],[5,8,"mg","cada 24 h IM/IV/SC",""],"Nefrotóxica y ototóxica: hidrata antes y reduce la dosis si hay daño renal."],
+["Antibióticos","Amikacina (Amikin)",[15,30,"mg","cada 24 h IM/IV/SC",""],[10,15,"mg","cada 24 h IM/IV/SC",""],"Nefrotóxica y ototóxica: hidrata antes y reduce la dosis si hay daño renal."],
+["Antibióticos","Meropenem (Meronem)",[8.5,12,"mg","cada 8–12 h (SC cada 12 h, IV cada 8 h)",""],[8.5,12,"mg","cada 8–12 h (SC cada 12 h, IV cada 8 h)",""],"Dosis habitual de formularios; verifica la vía."],
+["Antibióticos","Doxiciclina (Vibramicina)",[5,10,"mg","5 mg/kg c/12 h o 10 mg/kg c/24 h",""],[5,10,"mg","5 mg/kg c/12 h o 10 mg/kg c/24 h","Darla con agua o comida para evitar esofagitis."],""],
+["Antibióticos","Oxitetraciclina (Terramicina)",[10,10,"mg","cada 24 h","Dosis de tu apunte; no se verificó en esta revisión."],[10,10,"mg","cada 24 h","Dosis de tu apunte; no se verificó en esta revisión."],""],
+["Antibióticos","Metronidazol (Flagyl)",[10,15,"mg","cada 12 h","Con dosis altas hay riesgo de neurotoxicidad."],[10,15,"mg","cada 12 h","Con dosis altas hay riesgo de neurotoxicidad."],"Tu apunte decía 20–25 mg/kg: es más alto que lo habitual."],
+["Antibióticos","Ampicilina (Binotal)",[10,25,"mg","cada 8 h",""],[10,25,"mg","cada 8 h",""],"Según la vía y el sitio de infección las fuentes llegan a más."],
+["Antibióticos","Ampicilina + sulbactam (Unasyn)",[10,30,"mg","cada 6–8 h IV",""],[10,30,"mg","cada 6–8 h IV",""],"Dosis de tu apunte."],
+["AINEs","Meloxicam (Metacam)",[0.1,0.2,"mg","cada 24 h (primera dosis 0.2, luego 0.1)",""],[0.01,0.03,"mg","cada 24 h VO (uso crónico)","También se usa 0.1–0.3 mg/kg SC en dosis única. El uso repetido se asocia a falla renal en gatos."],"No usar en deshidratados ni con enfermedad renal."],
+["AINEs","Dipirona (Novalgina)",[25,25,"mg","cada 8–12 h","Dosis de tu apunte; no se verificó en esta revisión."],[25,25,"mg","cada 8–12 h","Dosis de tu apunte; no se verificó en esta revisión."],""],
+["AINEs","Carprofeno (Rimadyl)",[2.2,4.4,"mg","2.2 mg/kg c/12 h o 4.4 mg/kg c/24 h",""],[1,4,"mg","dosis única SC o IV","No repetir la dosis en gatos."],"No usar en deshidratados ni con enfermedad renal."],
+["AINEs","Flunixina (Fynacol)",[1,1.1,"mg","IM, IV o SC cada 24 h, máximo 3 días",""],[1,1.1,"mg","dosis única","En gatos se limita a una dosis."],"Fynacol: la etiqueta dice flunixina meglumina 50 mg (se asumió 50 mg/ml; confirma en el frasco). Un AINE nunca se combina con corticoides.",50],
+["Esteroides","Dexametasona (Decadron) · antiinflamatoria",[0.07,0.15,"mg","cada 12–24 h",""],[0.07,0.15,"mg","cada 12–24 h",""],""],
+["Esteroides","Dexametasona (Decadron) · inmunosupresora",[0.125,0.25,"mg","cada 24 h",""],[0.125,0.25,"mg","cada 24 h",""],"Tu apunte decía 0.5 mg/kg: es más alto que lo habitual."],
+["Esteroides","Prednisona / prednisolona (Meticorten) · antiinflamatoria",[0.5,1,"mg","cada 24 h",""],[1,2,"mg","cada 24 h","En gatos usa prednisolona: convierten mal la prednisona."],"No combinar con AINEs."],
+["Esteroides","Prednisona / prednisolona (Meticorten) · inmunosupresora",[2,4,"mg","cada 24 h",""],[2,4,"mg","cada 24 h","En gatos usa prednisolona."],"No combinar con AINEs."],
+["Antihistamínicos","Loratadina (Claritin)",[0.125,0.5,"mg","cada 12–24 h","Las fuentes varían entre 0.125–0.25 y 0.5 mg/kg."],[0.5,0.5,"mg","cada 24 h","Dosis de tu apunte; no se verificó en gatos."],""],
+["Antihistamínicos","Difenhidramina (Benadryl)",[2,4,"mg","cada 8 h",""],[2,4,"mg","cada 8 h",""],""],
+["Antihistamínicos","Clorfeniramina (Clorotrimeton)",[0.2,0.5,"mg","cada 8–12 h","Tu apunte decía 4–8 mg/kg: eso corresponde a la dosis total por perro (4–8 mg), no por kg."],[1,2,"mg total","cada 8–12 h","Dosis fija por gato, no por kg."],""],
+["Antieméticos","Metoclopramida (Plasil)",[0.2,0.5,"mg","cada 6–8 h; o infusión de 1–2 mg/kg/día",""],[0.2,0.5,"mg","cada 6–8 h; o infusión de 1–2 mg/kg/día",""],"No usar si hay obstrucción gastrointestinal."],
+["Antieméticos","Ondansetrón (Zofran)",[0.1,0.5,"mg","cada 8–12 h","Las fuentes varían de 0.1 a 1 mg/kg."],[0.1,0.5,"mg","cada 8–12 h","Las fuentes varían de 0.1 a 1 mg/kg."],""],
+["Antieméticos","Maropitant (Cerenia)",[1,2,"mg","1 mg/kg SC/IV o 2 mg/kg VO, cada 24 h hasta 5 días","Mareo en viajes (perros): 8 mg/kg VO cada 24 h por 2 días."],[1,1,"mg","SC, IV o VO cada 24 h hasta 5 días",""],"Cerenia inyectable: 10 mg/ml. Tabletas: 16, 24, 60 y 160 mg; con tabletas, ajusta la concentración.",10],
+["Opioides","Tramadol (Tramal)",[2,4,"mg","cada 8–12 h VO",""],[1,2,"mg","cada 12 h VO",""],"Tu apunte decía cada 24 h; las fuentes indican cada 8–12 h en perros y cada 12 h en gatos."],
+["Opioides","Morfina",[0.2,1,"mg","IM/SC cada 2–6 h (IV lento: 0.05–0.4)",""],[0.1,0.25,"mg","IV/IM/SC cada 2–4 h",""],"Inyéctala lento por vía IV: libera histamina."],
+["Opioides","Fentanilo (Sublimaze)",[2,10,"µg","bolo IV, luego infusión",""],[1,5,"µg","bolo IV, luego infusión",""],"Dosis en µg/kg. Tu apunte tenía un número tachado."],
+["Sedantes","Xilacina (Rompun)",[0.5,1,"mg","IM o IV",""],[0.5,1,"mg","IM o IV",""],"En combinaciones usa la dosis baja. Evitar en cardiópatas y con hipotensión."],
+["Sedantes","Midazolam (Dormicum)",[0.1,0.3,"mg","IV o IM; 0.2 mg/kg es lo habitual",""],[0.1,0.3,"mg","IV o IM; 0.2 mg/kg es lo habitual",""],"Tu apunte decía 0.5–1 mg/kg: es más alto que lo habitual."],
+["Sedantes","Acepromacina (Acepran)",[0.01,0.03,"mg","IM; máximo 2–3 mg totales",""],[0.025,0.1,"mg","IM",""],"Tu apunte decía 0.05–0.1 mg/kg: en perros es más alto que lo recomendado. Causa hipotensión."],
+["Anestésicos","Lidocaína (Xylocaína)",[1,2,"mg","bolo IV lento",""],null,"Los gatos son muy sensibles a la lidocaína; no hay dosis verificada aquí."],
+["Anestésicos","Propofol (Diprivan)",[2,6,"mg","IV lento, a efecto",""],[2,6,"mg","IV lento, a efecto",""],"Reduce la dosis si hay premedicación o co-inducción con midazolam."],
+["Anestésicos","Ketamina IV (Ketalar)",[2,10,"mg","IV, siempre con sedante o benzodiacepina",""],[2,10,"mg","IV, siempre con sedante o benzodiacepina",""],""],
+["Anestésicos","Ketamina IM (Ketalar)",[10,15,"mg","IM, junto con xilacina",""],[10,20,"mg","IM, junto con xilacina",""],"Sola, en gatos se usa 11–33 mg/kg; en combinaciones se usa menos."],
+["Anticonvulsivos","Diazepam (Valium)",[0.5,1,"mg","IV en convulsión (máx. 20 mg); rectal 1–2 mg/kg",""],[0.5,1,"mg","IV en convulsión (máx. 20 mg)",""],""],
+["Anticonvulsivos","Levetiracetam (Keppra)",[20,30,"mg","cada 8 h",""],[20,30,"mg","cada 8 h",""],""],
+["Anticonvulsivos","Fenobarbital (Luminal)",[2,3,"mg","cada 12 h",""],[1,3,"mg","cada 12 h",""],""],
+["Anticonvulsivos","Pregabalina (Lyrica)",[2,4,"mg","cada 8–12 h",""],[1,1,"mg","cada 8–12 h",""],""],
+["Protectores gástricos","Sucralfato (Carafate)",[500,1000,"mg total","cada 8–12 h VO",""],[250,500,"mg total","cada 8–12 h VO",""],"Dosis fija por paciente, no por kg."],
+["Protectores gástricos","Omeprazol (Losec)",[0.5,1,"mg","cada 24 h (algunos usan cada 12 h)",""],[0.5,1,"mg","cada 24 h",""],""],
+["Protectores gástricos","Esomeprazol (Nexium)",[1,1,"mg","cada 24 h","Dosis de tu apunte."],[1,1,"mg","cada 24 h","Dosis de tu apunte."],""],
+["Protectores gástricos","Pantoprazol (Pantozol)",[1,1,"mg","IV cada 12–24 h",""],[1,1,"mg","IV cada 12–24 h",""],""],
+["Protectores gástricos","Famotidina (Pepcid)",[0.5,1,"mg","cada 12–24 h",""],[0.5,1,"mg","cada 12–24 h",""],"Reemplaza a la ranitidina, retirada en muchos mercados."],
+["Aminoácidos","Nutrimin",[14.1,14.1,"ml","cada 24 h","Dato de tu apunte; revísalo."],[14.1,14.1,"ml","cada 24 h","Dato de tu apunte; revísalo."],""],
+["Diuréticos","Furosemida (Lasix) · mantenimiento",[1,5,"mg","cada 8–12 h; inicio habitual 2 mg/kg c/12 h",""],[1,2,"mg","cada 12–24 h; inicio habitual 1 mg/kg c/24 h",""],"Cuida la hidratación y los electrolitos."],
+["Diuréticos","Furosemida (Lasix) · urgencia, edema pulmonar",[2,4,"mg","IV/IM cada 1–6 h",""],[0.5,2,"mg","IV/IM cada 1–8 h",""],"El intervalo se alarga según la respuesta."],
+["Antiparasitarios","Ivermectina 1% (Ivomec) · sarna y ácaros",[0.2,0.4,"mg","SC o VO cada 14 días, 3–4 aplicaciones","Uso fuera de etiqueta. No usar en Collie, Pastor de Shetland, Pastor inglés antiguo, Pastor australiano ni cruces sin descartar la mutación MDR1. Evitar en menores de 6 semanas."],[0.2,0.3,"mg","SC, repetir a los 14 días","Uso fuera de etiqueta."],"Ivermectina 1% = 10 mg/ml: 0.2 mg/kg equivale a 0.02 ml/kg (1 ml cada 50 kg).",10],
+["Antiparasitarios","Ivermectina 1% (Ivomec) · demodicosis generalizada",[0.3,0.6,"mg","VO cada 24 h hasta 2 raspados negativos","Uso fuera de etiqueta. Con MDR1 hay riesgo de toxicidad grave: sube la dosis de forma gradual (0.05, 0.1, 0.15, 0.2 y luego 0.3 mg/kg) y vigila ataxia, midriasis y depresión."],null,"Hoy suelen preferirse las isoxazolinas para la demodicosis. En gatos no hay dosis verificada aquí.",10],
+["Otros","Suero hiperinmune (Soroglobuline)",[1,1,"ml","dosis única SC o IM","En estudios con suero hiperinmune se usó 1 ml/kg SC. La vía IM y la dosis exacta de Soroglobuline vienen de tu indicación: confirma en la etiqueta del frasco. El plasma hiperinmune se usa a 10 ml/kg IV."],null,"No reemplaza la fluidoterapia ni el soporte.",null],
+["Antibióticos","Cefalexina (Keflex)",[22,30,"mg","cada 12 h VO","La dosis mínima eficaz es 22 mg/kg."],null,"Dosis verificada solo para perros."],
+["Antibióticos","Clindamicina (Antirobe)",[5.5,11,"mg","cada 12 h VO",""],[11,11,"mg","cada 12 h VO",""],""],
+["Antibióticos","Amoxicilina + ácido clavulánico (Augmentin)",[12.5,25,"mg","cada 12 h VO","Dosis de la combinación."],[12.5,25,"mg","cada 12 h VO","Dosis de la combinación."],""],
+["Antibióticos","Trimetoprim + sulfametoxazol (Bactrim)",[15,30,"mg","cada 12 h VO","Dosis de la combinación."],[15,30,"mg","cada 12 h VO","Dosis de la combinación."],"Evítalo en pacientes deshidratados o con enfermedad renal o hepática."],
+["Antimicóticos","Ketoconazol (Nizoral)",[5,10,"mg","cada 24 h VO con comida, 2–4 semanas","Puede dañar el hígado: vigila el apetito y los vómitos."],null,"En gatos se evita por toxicidad hepática; no hay dosis verificada aquí."],
+["Antimicóticos","Itraconazol (Sporanox)",[5,10,"mg","cada 24 h VO, o pulsos de 2 días seguidos por semana","Se absorbe mejor con comida."],[5,10,"mg","cada 24 h VO por 2–4 semanas",""],""],
+["Antimicóticos","Fluconazol (Diflucan)",[5,10,"mg","cada 24 h VO por 2–4 semanas",""],null,"No hay dosis verificada en gatos."]];
+var CAT=["Todos","Antibióticos","AINEs","Esteroides","Antihistamínicos","Antieméticos","Opioides","Sedantes","Anestésicos","Anticonvulsivos","Protectores gástricos","Aminoácidos","Diuréticos","Antiparasitarios","Otros","Antimicóticos","★ Mis fármacos"],
+CC={"Todos":"#8a8a8a","Antibióticos":"#2563eb","AINEs":"#d97706","Esteroides":"#7c3aed","Antihistamínicos":"#db2777","Antieméticos":"#059669","Opioides":"#dc2626","Sedantes":"#0891b2","Anestésicos":"#4f46e5","Anticonvulsivos":"#ca8a04","Protectores gástricos":"#16a34a","Aminoácidos":"#64748b","Diuréticos":"#0d9488","Antiparasitarios":"#65a30d","Otros":"#78716c","Antimicóticos":"#9333ea","★ Mis fármacos":"#eab308"},cur=0;
+function setCat(i){cur=i;
+$("chips").innerHTML=CAT.map(function(c,j){return '<button class="chip'+(j==i?" on":"")+'" onclick="setCat('+j+')"><i style="background:'+CC[c]+'"></i>'+c+"</button>"}).join("");
+var h="";var mm=CAT[i]=="★ Mis fármacos";D.forEach(function(x,k){if(i==0||(mm?isMine(x[1]):x[0]==CAT[i]))h+='<option value="'+k+'">'+x[1]+(isMine(x[1])?" ★":"")+"</option>"});
+if(!h)h='<option value="">Marca tus fármacos con ☆ para verlos aquí</option>';
+$("fd").innerHTML=h;fdChg()}
+function f(n){return parseFloat(n.toFixed(2))}
+function fdChg(){var x=D[$("fd").value];$("fc").value=x&&x[5]?x[5]:"";calcD()}
+function calcD(){
+var x=D[$("fd").value];if(!x)return;
+var dz=x[$("fsp").value=="g"?3:2];
+$("dc").style.setProperty("--cc",CC[x[0]]);$("bad").className="bd"+(x[0]=="Antibióticos"?" fill":"");$("bad").textContent=x[0]=="Antibióticos"?"Antibiótico":x[0];$("dnm").textContent=x[1]+(brandOf(x[1])?" · "+brandOf(x[1]):"");fstarU();
+if(!dz){$("tbd").classList.add("hidden");$("cwrap").classList.add("hidden");$("dn").textContent="No hay una dosis verificada para esta especie. "+x[4];return}
+var un=dz[2],u=un.split(" ")[0],fix=un.indexOf("total")>=0,p=parseFloat($("fp").value);
+$("dn").textContent=((dz[4]?dz[4]+" ":"")+x[4]).trim();
+$("cwrap").classList.toggle("hidden",u=="ml");
+$("clab").textContent="Concentración del frasco ("+u+"/ml) · opcional";
+$("d1").textContent=(dz[0]==dz[1]?dz[0]:dz[0]+"–"+dz[1])+" "+(fix?"mg por paciente":u+"/kg");
+$("d2").textContent=dz[3]||"según indicación";
+if(!fix&&(isNaN(p)||p<=0)){$("tbd").classList.add("hidden");return}
+$("tbd").classList.remove("hidden");
+var a=fix?dz[0]:dz[0]*p,b=fix?dz[1]:dz[1]*p,rg=function(a,b,un){return(f(a)==f(b)?f(a):f(a)+"–"+f(b))+" "+un};
+$("d3").textContent=rg(a,b,u);
+var cn=parseFloat($("fc").value);
+if(u=="ml"){$("rml").classList.add("hidden")}
+else if(cn>0){$("rml").classList.remove("hidden");$("d4").textContent=rg(a/cn,b/cn,"ml")}
+else{$("rml").classList.remove("hidden");$("d4").textContent="indica la concentración"}}
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var cards=[],qu=[],qi=0,shown=false;
+var SEED=[
+{id:"aine01",t:"AINEs",q:"¿Qué es un AINE?",a:"Antiinflamatorio No Esteroideo: grupo de medicamentos usados para tratar tres cosas principales: dolor, inflamación y fiebre."},
+{id:"aine02",t:"AINEs",q:"¿Qué son las prostaglandinas y qué provocan?",a:"Sustancias químicas que producen las células cuando hay daño en un tejido (golpe, infección, incisión, inflamación). Generan dolor, hinchazón (inflamación) y aumento de la temperatura (fiebre)."},
+{id:"aine03",t:"AINEs",q:"¿Qué enzimas fabrican las prostaglandinas?",a:"Las enzimas COX (ciclooxigenasa): COX-1 y COX-2."},
+{id:"aine04",t:"AINEs",q:"¿Cómo actúa un AINE? (mecanismo)",a:"1. Hay daño en un tejido.\n2. Las células producen prostaglandinas.\n3. Las enzimas COX las fabrican.\n4. El AINE bloquea las COX, baja la producción de prostaglandinas y disminuyen el dolor, la inflamación y la fiebre."},
+{id:"aine05",t:"AINEs",q:"AINEs no selectivos: ¿qué bloquean y qué ejemplos hay?",a:"Bloquean COX-1 y COX-2 por igual.\n• Ibuprofeno: dolor leve a moderado e inflamación.\n• Ketoprofeno / Ketorolaco: analgésicos potentes.\n• Piroxicam: problemas articulares o musculoesqueléticos.\n• Ácido acetilsalicílico (aspirina): a dosis bajas es antiagregante plaquetario (evita coágulos).\n• Flunixin meglumine: muy usado en veterinaria."},
+{id:"aine06",t:"AINEs",q:"AINEs preferenciales COX-2: ejemplos usados en veterinaria",a:"Meloxicam y carprofeno: inhiben más la COX-2 que la COX-1. Muy usados en problemas articulares y musculoesqueléticos."},
+{id:"aine07",t:"AINEs",q:"AINEs selectivos COX-2: ¿para qué se diseñaron y cuáles son?",a:"Para proteger más la mucosa gástrica: inhiben principalmente la enzima responsable del dolor y la inflamación, y reducen el impacto estomacal directo.\nEjemplos: celecoxib, robenacoxib, firocoxib."},
+{id:"aine08",t:"AINEs",q:"AINEs ampliamente usados en medicina veterinaria",a:"Flunixin meglumine, carprofeno y ketoprofeno."},
+{id:"aine09",t:"AINEs",q:"¿Qué funciones normales cumple la COX-1?",a:"Protege la mucosa del estómago y mantiene el flujo sanguíneo en los riñones."},
+{id:"aine10",t:"AINEs",q:"Efecto secundario gástrico de los AINEs",a:"Al bloquear la COX-1 de forma prolongada o a dosis altas se reduce el moco protector del estómago: riesgo de gastritis o úlceras."},
+{id:"aine11",t:"AINEs",q:"Efecto secundario renal de los AINEs",a:"Se altera la perfusión renal: riesgo de compromiso renal, especialmente en pacientes deshidratados o con falla renal previa."},
+{id:"ana01",t:"Anaplasmosis",q:"¿Qué es la anaplasmosis y qué la causa?",a:"Enfermedad infecciosa transmitida por garrapatas, causada por bacterias del género Anaplasma. Destruye glóbulos rojos o plaquetas según la especie.\n• A. marginale: rumiantes.\n• A. phagocytophilum / A. platys: caninos (y humanos en el caso de A. phagocytophilum)."},
+{id:"ana02",t:"Anaplasmosis",q:"Anaplasmosis: ¿qué célula afecta cada especie de Anaplasma?",a:"• A. marginale: eritrocitos (glóbulos rojos) en rumiantes.\n• A. platys: plaquetas.\n• A. phagocytophilum: cursa con trombocitopenia (también infecta neutrófilos)."},
+{id:"ana03",t:"Anaplasmosis",q:"Anaplasmosis: signos generales del cuadro agudo y crónico",a:"• Fiebre alta e intermitente: de los primeros signos del cuadro agudo.\n• Letargia y debilidad: depresión, apatía y anorexia.\n• Pérdida de peso y disminución de la producción: cuadro desmedrado en casos subagudos o crónicos."},
+{id:"ana04",t:"Anaplasmosis",q:"Anaplasmosis: signos por anemia (hemólisis)",a:"• Anemia marcada: palidez de mucosas (encías, conjuntivas, mucosa vulvar o prepucial) que progresa a ictericia por hemólisis masiva.\n• Dificultad respiratoria y taquicardia: aumentan la frecuencia respiratoria y cardíaca para compensar la falta de oxígeno por la destrucción de hematíes."},
+{id:"ana05",t:"Anaplasmosis",q:"Anaplasmosis: signos por trombocitopenia (A. platys / A. phagocytophilum)",a:"Petequias (manchas rojas pequeñas en mucosas o piel), equimosis y epistaxis (sangrado nasal)."},
+{id:"ehr01",t:"Ehrlichiosis",q:"¿Qué es la ehrlichiosis y qué afecta?",a:"Enfermedad rickettsial transmitida por garrapatas, principalmente la garrapata del perro (Rhipicephalus sanguineus). Causada por Ehrlichia canis u otras especies de Ehrlichia. Afecta sobre todo a los glóbulos blancos (leucocitos) y al endotelio vascular."},
+{id:"ehr02",t:"Ehrlichiosis",q:"Ehrlichiosis: fase aguda (1 a 4 semanas tras la picadura)",a:"• Fiebre recurrente y letargia.\n• Signos hemorrágicos por trombocitopenia: epistaxis, petequias en mucosas y piel, hematuria o melena.\n• Linfadenopatía y esplenomegalía.\n• Signos oculares: uveítis, opacidad corneal, hifema o ceguera súbita.\n• Descarga oculonasal y anorexia."},
+{id:"ehr03",t:"Ehrlichiosis",q:"Ehrlichiosis: fase subclínica",a:"El paciente puede no mostrar signos evidentes, pero la bacteria persiste en el organismo y se mantiene una trombocitopenia leve o persistente."},
+{id:"ehr04",t:"Ehrlichiosis",q:"Ehrlichiosis: fase crónica (severa)",a:"• Aplasia medular: pancitopenia (anemia, leucopenia y trombocitopenia graves).\n• Emaciación y debilidad muscular progresiva.\n• Edema ventral o en miembros: por hipoalbuminemia y alteración vascular.\n• Signos neurológicos: meningoencefalitis, ataxia, paresia o convulsiones (por hemorragias o inflamación del SNC).\n• Insuficiencia renal secundaria: por depósito de inmunocomplejos en los glómerulos."},
+{id:"cmp01",t:"Anaplasmosis vs Ehrlichiosis",q:"Blanco principal: anaplasmosis vs ehrlichiosis",a:"• Anaplasmosis: eritrocitos (A. marginale) o plaquetas (A. platys).\n• Ehrlichiosis: leucocitos (monocitos y granulocitos) y vasos sanguíneos."},
+{id:"cmp02",t:"Anaplasmosis vs Ehrlichiosis",q:"Signo distintivo: anaplasmosis vs ehrlichiosis",a:"• Anaplasmosis: anemia severa con ictericia marcada (sin hemoglobinuria en rumiantes).\n• Ehrlichiosis: diatesis hemorrágica (epistaxis, petequias), signos oculares y neuromusculares."},
+{id:"cmp03",t:"Anaplasmosis vs Ehrlichiosis",q:"Evolución hemática: anaplasmosis vs ehrlichiosis",a:"• Anaplasmosis: caída drástica del hematocrito por hemólisis extravascular.\n• Ehrlichiosis: trombocitopenia grave progresiva que llega a pancitopenia crónica."},
+{id:"hm01",t:"Hemograma · Cómo interpretarlo",q:"¿En qué orden se interpreta un hemograma?",a:"Primero los leucocitos, luego los eritrocitos y después las plaquetas. En cada grupo se combinan los datos cuantitativos con los cualitativos y se guía la interpretación con preguntas concretas."},
+{id:"hm02",t:"Hemograma · Cómo interpretarlo",q:"¿Qué datos aporta un hemograma?",a:"Cuantitativos: recuentos totales y diferenciales, hemoglobina, hematocrito e índices eritrocitarios (VCM y CHCM). Cualitativos: la morfología de las células en el frotis. Una buena interpretación necesita los dos tipos."},
+{id:"hm03",t:"Hemograma · Leucograma",q:"¿Qué hallazgos sugieren inflamación en el leucograma?",a:"Eosinofilia persistente, monocitosis y desviación a la izquierda neutrofílica (más neutrófilos inmaduros), solas o juntas. El total de leucocitos puede estar bajo, normal o alto, porque solo refleja el equilibrio entre producción medular y consumo en los tejidos. Una neutrofilia absoluta mayor de 25.000/µl también orienta a inflamación."},
+{id:"hm04",t:"Hemograma · Leucograma",q:"Leucograma de estrés (glucocorticoides): ¿qué se ve?",a:"Leucocitos y segmentados aumentados, bandas sin cambios, linfopenia leve (alrededor de 750–1.500/µl), monocitos aumentados o sin cambios y eosinófilos disminuidos o sin cambios."},
+{id:"hm05",t:"Hemograma · Leucograma",q:"Leucocitosis por excitación (epinefrina): ¿qué se ve?",a:"Leucocitos y segmentados aumentados (en gatos los segmentados pueden ir aumentados o sin cambios), bandas, monocitos y eosinófilos sin cambios. Los linfocitos quedan sin cambios en perros y aumentan en gatos."},
+{id:"hm06",t:"Hemograma · Leucograma",q:"Inflamación aguda: ¿qué patrón tiene el leucograma?",a:"Leucocitos, segmentados y bandas aumentados (desviación a la izquierda). Linfocitos disminuidos o sin cambios; monocitos y eosinófilos variables."},
+{id:"hm07",t:"Hemograma · Leucograma",q:"Inflamación crónica: ¿qué dos patrones hay?",a:"Marcada: leucocitosis de 50.000–120.000/µl con neutrofilia, desviación a la izquierda, neutrófilos tóxicos y monocitosis; típica de lesiones supurativas locales graves, a menudo con anemia de enfermedad inflamatoria.\nLeve: leucocitos normales o poco aumentados, neutrófilos normales o algo altos sin desviación a la izquierda, linfocitos normales y monocitosis; indica un nuevo equilibrio entre producción medular y demanda tisular."},
+{id:"hm08",t:"Hemograma · Leucograma",q:"Inflamación que sobrepasa la capacidad del paciente: ¿qué patrón tiene?",a:"Leucocitos y segmentados disminuidos o sin cambios, bandas aumentadas, linfocitos disminuidos o sin cambios, monocitos y eosinófilos variables. La neutropenia con desviación a la izquierda indica que la médula no alcanza a abastecer la demanda y que se agotó la reserva. La linfopenia refleja estrés y la monocitosis, necrosis y demanda de fagocitosis."},
+{id:"hm09",t:"Hemograma · Leucograma",q:"¿Qué indica la monocitosis?",a:"Necrosis tisular y demanda de fagocitosis. Puede aparecer en inflamaciones agudas o crónicas y en necrosis."},
+{id:"hm10",t:"Hemograma · Leucograma",q:"¿Qué indican la eosinofilia persistente y la basofilia?",a:"Hipersensibilidad sistémica."},
+{id:"hm11",t:"Hemograma · Leucograma",q:"Causas de hipersensibilidad sistémica con eosinofilia",a:"Parasitosis con componente sistémico (dirofilariosis, dermatitis por pulgas), traqueobronquitis alérgica en perros, asma felino, gastroenteritis alérgica, mastocitosis sistémica y complejo granuloma eosinofílico en gatos. Los parásitos confinados al intestino (por ejemplo tricúridos u otros nematodos) no causan eosinofilia."},
+{id:"hm12",t:"Hemograma · Leucograma",q:"¿Qué indican los neutrófilos tóxicos en el frotis?",a:"Toxemia sistémica, asociada sobre todo a infecciones bacterianas. También hay que considerar necrosis tisular."},
+{id:"hm13",t:"Hemograma · Plaquetas",q:"Trombocitopenia por destrucción: ¿cómo es?",a:"Suele ser inmunomediada, sola o junto con anemia hemolítica inmunomediada. El recuento es muy bajo (menos de 50.000/µl) y los precursores medulares suelen estar aumentados."},
+{id:"hm14",t:"Hemograma · Plaquetas",q:"Plaquetas normales pero hay sangrado: ¿qué se hace?",a:"Se sospecha una trombocitopatía, pero antes se descartan otras causas: traumatismo, déficit de coagulación (TTPA y TP normales aquí) y CID (fibrinógeno y productos de degradación normales). Luego se hace la prueba de tiempo de sangrado de mucosa bucal (TSMB); si está aumentado, se considera la trombocitopatía."},
+{id:"hm15",t:"Hemograma · Plaquetas",q:"Microplaquetas: ¿qué sugieren?",a:"Fase inicial de una posible trombocitopenia inmunomediada."},
+{id:"hm16",t:"Hemograma · Plaquetas",q:"Macroplaquetas (anisocitosis plaquetaria): ¿qué sugieren?",a:"Mayor producción de plaquetas en la médula. Se ven en trombocitopenias regenerativas y en anemias regenerativas."},
+{id:"hm17",t:"Hemograma · Plaquetas",q:"Plaquetas con pocos gránulos, pero grandes",a:"Sugieren anomalías de maduración plaquetaria. Hay que examinar la médula ósea."},
+{id:"hm18",t:"Hemograma · Plaquetas",q:"Gránulos excesivamente grandes dentro de las plaquetas",a:"Hay que estudiarlos como posibles inclusiones de agentes infecciosos (por ejemplo, el agente de la ehrlichiosis/anaplasmosis de plaquetas)."},
+{id:"hm19",t:"Hemograma · Plaquetas",q:"Trombocitopenia por consumo (infecciosa): ¿cómo es?",a:"Se asocia a enfermedades transmitidas por garrapatas como la ehrlichiosis. Hay leucograma inflamatorio, trombocitopenia leve a moderada (generalmente por encima de 50.000/µl), esquistocitos en perros y número normal de precursores medulares."},
+{id:"hm20",t:"Hemograma · Plaquetas",q:"Trombocitopenia por secuestro",a:"Se asocia a hepatoesplenomegalia."},
+{id:"hm21",t:"Hemograma · Plaquetas",q:"Trombocitopenia hipoproliferativa",a:"Se acompaña de una disminución del número de precursores medulares."},
+{id:"hm22",t:"Hemograma · Plaquetas",q:"Trombocitosis: causas mencionadas",a:"Niveles altos de glucocorticoides, pérdidas de sangre, mielofibrosis y deficiencia de hierro. La trombocitosis primaria (trombocitemia) es rara."},
+{id:"hm23",t:"Hemograma · Anemia",q:"Anemia: ¿cómo se clasifica como regenerativa o no regenerativa?",a:"Primero se revisa el frotis: más eritrocitos policromatófilos sugiere regeneración. Se confirma con el recuento absoluto de reticulocitos."},
+{id:"hm24",t:"Hemograma · Anemia",q:"¿Qué recuento de reticulocitos indica regeneración?",a:"Según la figura 11-1: más de 80.000/µl en perros y más de 60.000/µl en gatos. Otras páginas del mismo capítulo citan 60.000–80.000/µl, así que confirma el valor que usa tu docente."},
+{id:"hm25",t:"Hemograma · Anemia",q:"Anemia regenerativa: ¿pérdida de sangre o hemólisis?",a:"Lo más útil son la historia, los signos clínicos y el examen físico. Ictericia o hemoglobinuria indican hemólisis, y reticulocitos muy altos (más de 200.000/µl) apuntan sobre todo a hemólisis."},
+{id:"hm26",t:"Hemograma · Anemia",q:"Anemia regenerativa por pérdida de sangre: causas",a:"Hemorragia externa o interna y parásitos (pulgas, anquilostomas). El hematocrito baja al cabo de uno a tres días."},
+{id:"hm27",t:"Hemograma · Anemia",q:"Anemia regenerativa por hemólisis: causas",a:"Anemia hemolítica inmunomediada (con esferocitosis), anemia por cuerpos de Heinz (cebolla, paracetamol, etc.) y hemólisis por fragmentación."},
+{id:"hm28",t:"Hemograma · Anemia",q:"Anemia no regenerativa: ¿cuál es el siguiente paso?",a:"Evaluar la médula ósea.\n• Hipoplasia: anemia de inflamación, enfermedad renal crónica, mieloptisis, toxicosis o quimioterapia.\n• Hiperplasia con eritropoyesis ineficaz: defecto de maduración nuclear (FeLV, fármacos) o citoplasmática (intoxicación por plomo, deficiencia de hierro, incluida la pérdida crónica de sangre)."},
+{id:"hm29",t:"Hemograma · Anemia",q:"Anemia por deficiencia de hierro: ¿cómo se ve?",a:"Microcítica (eritrocitos pequeños) e hipocrómica (menos hemoglobina), porque falta hierro para sintetizar hemoglobina, por ejemplo tras una pérdida crónica de sangre."},
+{id:"hm30",t:"Hemograma · Anemia",q:"Mielofibrosis: hallazgos",a:"Anemia no regenerativa grave, leucopenia grave y plaquetas variables. Suelen verse dacriocitos (eritrocitos en forma de lágrima). Se confirma con biopsia de médula: tejido conectivo ocupa los espacios medulares."},
+{id:"hm31",t:"Hemograma · Anemia hemolítica",q:"Anemia hemolítica inmunomediada: ¿cómo ocurre?",a:"Los eritrocitos se recubren de anticuerpos mientras circulan. Se lisan dentro de los vasos (por el complemento) o los destruyen los macrófagos del hígado y el bazo. Los anticuerpos pueden ir contra los propios eritrocitos (autoinmune) o contra antígenos ajenos."},
+{id:"hm32",t:"Hemograma · Anemia hemolítica",q:"Anemia hemolítica inmunomediada: causas asociadas",a:"Lupus eritematoso y hemólisis inducida por fármacos, entre otras."},
+{id:"hm33",t:"Hemograma · Anemia hemolítica",q:"¿Cuál es el hallazgo morfológico clave de la anemia hemolítica inmunomediada?",a:"La presencia de un número importante de esferocitos."},
+{id:"hm34",t:"Hemograma · Anemia hemolítica",q:"¿Cómo es un esferocito?",a:"Eritrocito pequeño, redondeado, intensamente teñido y sin zona central pálida."},
+{id:"hm35",t:"Hemograma · Anemia hemolítica",q:"Test de Coombs: puntos importantes",a:"Confirma la hemólisis inmunomediada. Debe usarse un reactivo específico de especie o habrá falsos positivos. Los falsos negativos son frecuentes; se reducen pidiendo al laboratorio diluciones seriadas del reactivo. La aglutinación es el resultado positivo."},
+{id:"hm36",t:"Hemograma · Anemia hemolítica",q:"¿Cómo distinguir autoaglutinación de Rouleaux?",a:"Pon una gota de sangre con EDTA en un portaobjetos, añade dos gotas de suero salino, cubre con un cubreobjetos y observa. Si los grumos persisten, es autoaglutinación; el Rouleaux se dispersa."},
+{id:"hm37",t:"Hemograma · Anemia hemolítica",q:"Eritrocitos fantasma: ¿qué indican?",a:"Suelen indicar hemólisis intravascular, que puede ocurrir en la hemólisis inmunomediada o por cuerpos de Heinz."},
+{id:"hm38",t:"Hemograma · Anemia hemolítica",q:"Anemia por cuerpos de Heinz: patogenia",a:"Los oxidantes circulantes actúan sobre la hemoglobina en dos puntos: los aminoácidos con grupos sulfhidrilo de la globina (precipita y forma cuerpos de Heinz) y el hierro (produce metahemoglobinemia). Pueden coexistir, pero casi siempre predomina uno; los cuerpos de Heinz son los más frecuentes y fáciles de reconocer."},
+{id:"hm39",t:"Hemograma · Anemia hemolítica",q:"Cuerpos de Heinz: ¿cómo se ven y qué los causa?",a:"Son precipitados de hemoglobina oxidada, a menudo pegados a la membrana, con forma de proyección tipo nariz. Se ven también células mordidas y excentrocitos. Causas: cebolla,fármacos oxidantes como el paracetamol."},
+{id:"hm40",t:"Hemograma · Anemia hemolítica",q:"¿Por qué los gatos son más propensos a la anemia por cuerpos de Heinz?",a:"Su hemoglobina tiene más aminoácidos con azufre (sulfhidrilo) que se oxidan con facilidad, por eso se forman más cuerpos de Heinz y es más frecuente la anemia hemolítica por Heinz que en perros."},
+{id:"hm41",t:"Hemograma · Anemia hemolítica",q:"¿Qué es un excentrocito?",a:"Eritrocito con la hemoglobina concentrada en un polo y una zona sin teñir en el otro. Se observa con frecuencia en anemias por cuerpos de Heinz."},
+{id:"hm42",t:"Hemograma · Policitemia",q:"Policitemia: definición y clasificación",a:"Aumento de la cantidad de eritrocitos circulantes. Puede ser relativa, transitoria o absoluta."},
+{id:"hm43",t:"Hemograma · Policitemia",q:"Policitemia relativa",a:"Por deshidratación (u otro desvío de líquido) hay una disminución del volumen plasmático, así que parece haber más eritrocitos. Sube moderadamente el hematocrito y las proteínas totales, y puede haber azotemia prerrenal."},
+{id:"hm44",t:"Hemograma · Policitemia",q:"Policitemia transitoria",a:"Por contracción esplénica que libera eritrocitos concentrados. Ocurre en perros y gatos excitables o ansiosos (más en razas grandes) y dura cerca de una hora. El hematocrito sube con hidratación y proteínas totales normales."},
+{id:"hm45",t:"Hemograma · Policitemia",q:"Policitemia absoluta primaria (policitemia vera)",a:"Proceso mieloproliferativo poco frecuente. Hematocrito muy alto (65–75 %) con hiperplasia eritroide medular, sin evidencia clínica de hipoxemia y con eritropoyetina normal o baja. Hay oxigenación tisular normal."},
+{id:"hm46",t:"Hemograma · Policitemia",q:"Policitemia absoluta secundaria",a:"Por liberación fisiológica de eritropoyetina ante hipoxemia crónica: enfermedad pulmonar crónica, cardiopatía o cortocircuito derecha-izquierda, altitud elevada, metahemoglobinemia o menor aporte sanguíneo al riñón. También se asocia a neoplasias renales y a Cushing."},
+{id:"hm47",t:"Hemograma · Policitemia",q:"Policitemia absoluta: signos clínicos",a:"Letargia, poca tolerancia al ejercicio, cambios de comportamiento, mucosas rojo ladrillo, estornudos, epistaxis, vasos retinianos y sublinguales tortuosos. Con hematocrito mayor de 65 % hay hiperviscosidad, mala perfusión y menor oxigenación de los tejidos."},
+{id:"hm48",t:"Hemograma · Policitemia",q:"¿Qué hace variar los valores de referencia de hematocrito?",a:"La altitud (más alto en zonas elevadas) y la raza (las braquicefálicas tienen hematocrito mayor que las normocefálicas)."},
+{id:"hm49",t:"Eritrocitos · Fisiología y morfología",q:"¿Cómo se regula la producción de eritrocitos?",a:"La hipoxia renal estimula al riñón a liberar eritropoyetina (EPO), que actúa en la médula ósea. La producción también depende de hormonas de la corteza suprarrenal, tiroides, ovarios, testículos e hipófisis anterior."},
+{id:"hm50",t:"Eritrocitos · Fisiología y morfología",q:"¿Qué estimula la eritropoyetina?",a:"La producción de eritrocitos y también de plaquetas, pero no la de leucocitos."},
+{id:"hm51",t:"Eritrocitos · Fisiología y morfología",q:"Vida media del eritrocito en perros y gatos",a:"Perro: unos 100 días. Gato: 85–90 días. Cada día se reponen cerca de un 1 % de los eritrocitos circulantes. Los envejecidos los fagocitan macrófagos del bazo, médula e hígado, y el hierro se reutiliza."},
+{id:"hm52",t:"Eritrocitos · Fisiología y morfología",q:"Eritrocito normal del perro",a:"Disco bicóncavo con una zona central pálida marcada. Formación moderada de pilas de moneda (Rouleaux). Los policromatófilos (azulados) son cerca de un 1 % del total y corresponden a reticulocitos."},
+{id:"hm53",t:"Eritrocitos · Fisiología y morfología",q:"Eritrocito normal del gato",a:"Más pequeño que el del perro (5,5–6,0 µm), con zona central pálida mínima. Rouleaux marcado. Policromatófilos de 1,5–2 %. Cuerpos de Howell-Jolly ocasionales, más comunes que en perros."},
+{id:"hm54",t:"Eritrocitos · Fisiología y morfología",q:"Términos de morfología: tamaño, color y policromasia",a:"Anisocitosis: variación de tamaño (macrocitos y microcitos). Policromasia: más policromatófilos en el frotis. Hipocromasia: menos hemoglobina, con zona central pálida más amplia."},
+{id:"hm55",t:"Eritrocitos · Fisiología y morfología",q:"Formas anormales de eritrocitos (1)",a:"Acantocito: 2–10 proyecciones digitiformes. Esferocito: pequeño, muy teñido, sin zona pálida. Eliptocito: ovalado. Dacriocito: en lágrima. Estomatocito: con forma de cubo."},
+{id:"hm56",t:"Eritrocitos · Fisiología y morfología",q:"Formas anormales de eritrocitos (2)",a:"Cuerpo de Heinz: hemoglobina oxidada precipitada. Excentrocito: hemoglobina en un polo. Esquistocito: fragmento irregular, tosco y triangular. Célula en erizo (equinocito): bordes con proyecciones en forma de púas."}];
+function ld(){try{cards=JSON.parse(localStorage.getItem("vetcards")||"[]")}catch(e){cards=[]}
+var seen=[];try{seen=JSON.parse(localStorage.getItem("vetseed")||"[]")}catch(e){}
+SEED.forEach(function(c){if(seen.indexOf(c.id)<0){cards.push({t:c.t,q:c.q,a:c.a});seen.push(c.id)}});
+try{localStorage.setItem("vetseed",JSON.stringify(seen))}catch(e){}sv()}
+function sv(){try{localStorage.setItem("vetcards",JSON.stringify(cards))}catch(e){}}
+function sm(n){for(var i=1;i<=3;i++){$("s"+i).classList.toggle("hidden",n!=i);$("s"+i+"b").classList.toggle("on",n==i)}$("stt").parentNode.querySelector("label").classList.toggle("hidden",false);if(n==2)rdL();if(n==3)startR()}
+function topics(){var t=[];cards.forEach(function(c){if(t.indexOf(c.t)<0)t.push(c.t)});return t}
+function stF(){var v=$("stt").value;if(!$("s2").classList.contains("hidden"))rdL();if(!$("s3").classList.contains("hidden"))startR()}
+function refT(){var v=$("stt").value,h='<option value="">Todos los temas</option>';topics().forEach(function(t){h+="<option></option>"});
+var sel=$("stt");sel.innerHTML="";var o=el("option",null,"Todos los temas");o.value="";sel.appendChild(o);
+topics().forEach(function(t){var o=el("option",null,t);o.value=t;sel.appendChild(o)});sel.value=v;
+var dl=$("tl");dl.innerHTML="";topics().forEach(function(t){var o=document.createElement("option");o.value=t;dl.appendChild(o)})}
+function flt(){var v=$("stt").value;return cards.filter(function(c){return !v||c.t==v})}
+function addC(){var t=$("at").value.trim()||"General",q=$("aq").value.trim(),a=$("aa").value.trim();
+if(!q||!a){$("am").textContent="Escribe la pregunta y la respuesta.";return}
+cards.push({t:t,q:q,a:a});sv();$("aq").value="";$("aa").value="";refT();$("am").textContent="Guardada. Tienes "+cards.length+" tarjetas."}
+function rdL(){var l=$("lst");l.innerHTML="";var f=flt();
+if(!f.length){l.appendChild(el("p","note","Aún no hay tarjetas. Añade algunas en la pestaña Añadir."));return}
+f.forEach(function(c){var d=el("div","li");d.appendChild(el("small",null,c.t));d.appendChild(el("div",null,c.q));d.appendChild(el("div","a",c.a));
+var b=el("button",null,"Eliminar");b.onclick=function(){cards.splice(cards.indexOf(c),1);sv();refT();rdL()};d.appendChild(b);l.appendChild(d)})}
+function startR(){var f=flt();qu=f.slice();for(var i=qu.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=qu[i];qu[i]=qu[j];qu[j]=t}qi=0;showC()}
+function showC(){shown=false;var has=qu.length>0;$("fb").classList.add("hidden");
+if(!has){$("pg").textContent="";$("fcd").textContent="No hay tarjetas para repasar.";return}
+$("pg").textContent="Quedan "+qu.length;$("fcd").textContent=qu[0].q}
+function flip(){if(!qu.length)return;shown=!shown;$("fcd").textContent=shown?qu[0].a:qu[0].q;$("fb").classList.toggle("hidden",!shown)}
+function nxt(ok){var c=qu.shift();if(!ok)qu.push(c);
+if(!qu.length){$("pg").textContent="";$("fcd").textContent="Terminaste el repaso.";$("fb").classList.add("hidden");return}showC()}
+function bkGet(){var j=JSON.stringify(cards);$("bk").value=j;$("bk").select();try{navigator.clipboard.writeText(j)}catch(e){}}
+function bkSet(){try{var n=JSON.parse($("bk").value);if(!Array.isArray(n))throw 0;n.forEach(function(c){if(c&&c.q&&c.a)cards.push({t:c.t||"General",q:c.q,a:c.a})});sv();refT();$("am").textContent="Respaldo cargado. Tienes "+cards.length+" tarjetas."}catch(e){$("am").textContent="El respaldo no es válido."}}
+ld();refT();
+
+var AP=[
+["Acepromacina + propofol",[["ace","Acepromacina (Acepran)","Premedicación IM (máx. 2–3 mg totales en perros)",[0.01,0.03],[0.025,0.1]],["pro","Propofol (Diprivan)","Inducción, IV lento a efecto",[2,6],[2,6]]]],
+["Xilacina + ketamina (IM)",[["xil","Xilacina (Rompun)","Sedante: 1 mg/kg en perros y 1.1 en gatos",[1,1],[1.1,1.1]],["ket","Ketamina (Ketalar)","IM; con la dosis alta de ketamina, usa la xilacina baja",[10,15],[10,20]]]],
+["Diazepam + ketamina (IV)",[["dia","Diazepam (Valium)","Benzodiacepina IV",[0.125,0.25],[0.125,0.25]],["ket","Ketamina (Ketalar)","IV lento; la mitad si ya hay sedación",[2.5,5],[2.5,5]]]],
+["Midazolam + propofol (co-inducción)",[["mid","Midazolam (Dormicum)","Co-inducción IV",[0.2,0.4],[0.2,0.4]],["pro","Propofol (Diprivan)","IV lento a efecto; necesita menos dosis",[1,4],[1,4]]]],
+["Acepromacina + morfina + propofol",[["ace","Acepromacina (Acepran)","Premedicación IM (máx. 2–3 mg totales en perros)",[0.01,0.03],[0.025,0.1]],["mor","Morfina","Opioide en la premedicación",[0.2,0.5],[0.1,0.25]],["pro","Propofol (Diprivan)","Inducción, IV lento a efecto",[2,6],[2,6]]]]];
+(function(){$("apr").innerHTML=AP.map(function(p,i){return '<option value="'+i+'">'+p[0]+"</option>"}).join("")})();
+function lsg(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function buildA(){var p=AP[$("apr").value][1];
+$("aout").innerHTML=p.map(function(d,i){
+return '<div class="dcard" style="--cc:#4f46e5;margin-top:16px"><span class="bd" style="--cc:#4f46e5">'+d[2]+'</span><div class="dname">'+d[1]+'</div><div class="note" style="margin-top:2px" id="ad'+i+'"></div>'+
+'<div class="row"><div><label>mg a aplicar</label><div class="dv" id="am'+i+'">—</div></div><div><label>Concentración (mg/ml)</label><input id="ac'+i+'" type="number" inputmode="decimal" step="any" value="'+lsg("vc_"+d[0])+'" oninput="scA('+i+')"></div></div>'+
+'<div class="big" id="av'+i+'" style="font-size:34px;text-align:left;margin:6px 0 0">—</div></div>'}).join("");calcA()}
+function scA(i){lss("vc_"+AP[$("apr").value][1][i][0],$("ac"+i).value);calcA()}
+function rr(a,b,u){return(f(a)==f(b)?f(a):f(a)+"–"+f(b))+" "+u}
+function calcA(){var p=AP[$("apr").value][1],w=parseFloat($("ap").value),sp=+$("ape").value;
+p.forEach(function(d,i){var z=d[3+sp],cn=parseFloat($("ac"+i).value);
+$("ad"+i).textContent=(z[0]==z[1]?z[0]:z[0]+"–"+z[1])+" mg/kg";
+if(isNaN(w)||w<=0){$("am"+i).textContent="—";$("av"+i).textContent="—";return}
+var a=z[0]*w,b=z[1]*w;$("am"+i).textContent=rr(a,b,"mg");
+$("av"+i).textContent=cn>0?rr(a/cn,b/cn,"ml"):"indica la concentración"})}
+function an(n){$("n1").classList.toggle("hidden",n!=1);$("n2").classList.toggle("hidden",n!=2);$("n1b").classList.toggle("on",n==1);$("n2b").classList.toggle("on",n==2)}
+var zt=0,zr=false,ztm=null,zn=300,zl=[];
+function zf(s){var m=Math.floor(s/60),x=s%60;return(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function zui(){$("zt").textContent=zf(zt);$("znx").textContent=zf(Math.max(0,zn-zt))}
+function zbp(){try{var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop()},350);if(navigator.vibrate)navigator.vibrate([250,100,250])}catch(e){}}
+function zchk(){if(zt>=zn){$("zal").classList.remove("hidden");zbp();while(zn<=zt)zn+=+$("ziv").value}}
+function ztg(){zr=!zr;$("zgo").textContent=zr?"Pausar":"Continuar";if(zr){ztm=setInterval(function(){zt++;zchk();zui()},1000)}else clearInterval(ztm)}
+function zrs(){clearInterval(ztm);zr=false;zt=0;zn=+$("ziv").value;zl=[];$("zgo").textContent="Iniciar";$("zal").classList.add("hidden");zdr();zui()}
+function zci(){zn=zt+ +$("ziv").value;zui()}
+function zrg(){var ids=["zfc","zfr","zsp","zpa","ztp"],v=ids.map(function(i){return parseFloat($(i).value)});
+if(isNaN(v[0])&&isNaN(v[1])&&isNaN(v[2])&&isNaN(v[3])&&isNaN(v[4])){$("zer").textContent="Escribe al menos una constante.";return}
+$("zer").textContent="";zl.push({m:Math.floor(zt/60),v:v});$("zal").classList.add("hidden");ids.forEach(function(i){$(i).value=""});zdr()}
+function zc(x,k){var a=x.v[k];if(isNaN(a))return"—";var bad=(k==2&&a<95)||(k==3&&a<90)||(k==0&&(a<60||a>180));return bad?'<span style="color:var(--warn)">'+a+"</span>":a}
+function zdr(){$("zlg").innerHTML=zl.slice().reverse().map(function(x){return"<tr><td>"+x.m+"</td><td>"+zc(x,0)+"</td><td>"+zc(x,1)+"</td><td>"+zc(x,2)+"</td><td>"+zc(x,3)+"</td><td>"+zc(x,4)+"</td></tr>"}).join("");
+for(var k=0;k<3;k++){var p=zl.map(function(x){return x.v[k]}).filter(function(a){return !isNaN(a)});
+$("zv"+k).textContent=p.length?p[p.length-1]:"—";var sv=$("zs"+k);
+if(p.length<2){sv.innerHTML="";continue}
+var mn=Math.min.apply(0,p),mx=Math.max.apply(0,p),r=mx-mn||1;
+sv.innerHTML='<polyline points="'+p.map(function(a,i){return(i/(p.length-1)*96+2).toFixed(1)+","+(26-(a-mn)/r*22).toFixed(1)}).join(" ")+'" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'}}
+
+var NB=[
+["Leucocitos",4,"Cuadrante",4,20,1e3,"×10³/µL","Enfoca a 10×. Dilución habitual 1:20 con ácido acético, que lisa los eritrocitos. Espera 2–3 min tras llenar."],
+["Leucocitos",9,"Cuadrante",9,20,1e3,"×10³/µL","Enfoca a 10×. Dilución habitual 1:20. Usa los 9 cuadrantes cuando hay pocas células."],
+["Eritrocitos",5,"Cuadro",0.2,200,1e6,"×10⁶/µL","Enfoca a 40×. Dilución habitual 1:200 con solución isotónica. Apunta a unas 400 células en total para una buena precisión."],
+["Plaquetas",1,"Total",1,100,1e3,"×10³/µL","Enfoca a 40×. Dilución habitual 1:100 con oxalato de amonio. Espera 10–15 min en cámara húmeda. Si hay más de 40 plaquetas en el cuadro central, puedes contar solo 5 cuadros pequeños."],
+["Plaquetas",5,"Cuadro",0.2,100,1e3,"×10³/µL","Enfoca a 40×. Dilución habitual 1:100. Útil cuando el cuadro central tiene muchas plaquetas."],
+["Líquido",9,"Cuadrante",9,1,1e3,"×10³/µL","Para líquidos sin diluir (por ejemplo LCR o cavidades). Cuenta aparte las células nucleadas y los eritrocitos."],
+["Células",1,"Total",1,1,1e3,"×10³/µL","Indica el área contada y la dilución que uses."]];
+var nbi=0,nbk=0,nbA=null,nbrt=null;
+function vb(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function tk(fr,ms){try{if(!$("nbsn").checked)return;nbA=nbA||new(window.AudioContext||window.webkitAudioContext)();var o=nbA.createOscillator(),g=nbA.createGain();o.connect(g);g.connect(nbA.destination);o.frequency.value=fr;g.gain.value=.08;o.start();setTimeout(function(){o.stop()},ms)}catch(e){}}
+function nbShow(){var x=NB[$("nbt").value],n=x[1];$("nbp").textContent=nbk;
+if(nbi>=n){$("nbpl").textContent="Conteo completo";$("nbnx").textContent="Listo";$("nbp").style.opacity=".4"}
+else{$("nbpl").textContent=n>1?x[2]+" "+(nbi+1)+" de "+n:"Conteo total";$("nbnx").textContent=nbi==n-1?"Terminar":"Siguiente cuadro";$("nbp").style.opacity="1"}}
+function nbTap(e){if(e&&e.preventDefault)e.preventDefault();if(nbi>=NB[$("nbt").value][1])return;
+nbk++;nbShow();vb(25);tk(900,40);
+try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){})}catch(x){}}
+function nbUndo(){if(nbk>0){nbk--;nbShow();vb([15,30,15]);tk(500,50)}}
+function nbClr(){nbk=0;nbShow();vb([20,40,20]);tk(400,80)}
+function nbNext(){var n=NB[$("nbt").value][1];if(nbi>=n)return;
+$("nbc"+nbi).value=nbk;nbi++;nbk=0;nbShow();nbC();vb([60,40,60]);tk(600,120)}
+function nbPrev(){if(nbi<=0)return;nbi--;nbk=parseFloat($("nbc"+nbi).value)||0;$("nbc"+nbi).value="";nbShow();nbC();vb([30,30]);tk(450,80)}
+function nbRst(){if(!nbrt){$("nbrb").textContent="¿Seguro? Toca otra vez";nbrt=setTimeout(function(){nbrt=null;$("nbrb").textContent="Reiniciar todo"},3000);return}
+clearTimeout(nbrt);nbrt=null;$("nbrb").textContent="Reiniciar todo";
+var n=NB[$("nbt").value][1];for(var i=0;i<n;i++)$("nbc"+i).value="";$("nbs2").value="";nbi=0;nbk=0;nbShow();nbC()}
+document.addEventListener("keydown",function(e){var s=$("nb");if(!s||s.classList.contains("hidden"))return;var t=e.target.tagName;if(t=="INPUT"||t=="SELECT"||t=="TEXTAREA")return;
+if(e.code=="Space"||e.key=="Enter"){e.preventDefault();nbTap()}else if(e.key=="Backspace"){e.preventDefault();nbUndo()}else if(e.key=="Delete"){e.preventDefault();nbClr()}else if(e.key=="n"||e.key=="N"||e.key=="ArrowRight"){nbNext()}else if(e.key=="ArrowLeft"){nbPrev()}});
+function nbB(){var x=NB[$("nbt").value],n=x[1],h="";
+for(var i=0;i<n;i++)h+='<input id="nbc'+i+'" type="number" inputmode="numeric" min="0" placeholder="'+(n>1?x[2].charAt(0)+(i+1):"Total")+'" oninput="nbC()">';
+$("nbf").innerHTML=h;$("nbl").textContent=n>1?"Células contadas por "+x[2].toLowerCase():"Total de células contadas";
+$("nbd").value=x[4];$("nba").value=x[3];$("nbs2").value="";$("nbtp").textContent=x[7];
+$("nbx").classList.toggle("hidden",+$("nbt").value>1);nbi=0;nbk=0;nbShow();nbC()}
+function nbDl(){var a=parseFloat($("nbda").value),b=parseFloat($("nbdb").value);
+$("nbdr").textContent=a>0&&b>=0?"Dilución 1 : "+f((a+b)/a)+" (factor "+f((a+b)/a)+")":""}
+function nbDu(){var a=parseFloat($("nbda").value),b=parseFloat($("nbdb").value);if(a>0&&b>=0){$("nbd").value=f((a+b)/a);nbC()}}
+function nbC(){var x=NB[$("nbt").value],N=0,k=0;
+for(var i=0;i<x[1];i++){var v=parseFloat($("nbc"+i).value);if(!isNaN(v)){N+=v;k++}}
+var d=parseFloat($("nbd").value),a=parseFloat($("nba").value),s2=parseFloat($("nbs2").value);
+if(!k||!(d>0)||!(a>0)){$("nbr").classList.add("hidden");return}
+var Nu=isNaN(s2)?N:(N+s2)/2,u=Nu*d/(a*0.1);$("nbr").classList.remove("hidden");
+$("nbv").textContent=Math.round(u).toLocaleString("es");$("nbu").textContent="células/µL";
+var t=f(u/x[5])+" "+x[6]+" · "+(isNaN(s2)?N+" células contadas":"promedio de "+f(Nu)+" células (lado 1: "+N+", lado 2: "+s2+")");
+if(!isNaN(s2)&&Nu>0){var df=Math.abs(N-s2)/Nu*100;t+=" · diferencia entre lados: "+f(df)+" %"+(df>10?". Es alta: vuelve a llenar la cámara y recuenta.":".")}
+if($("nbt").value=="2"&&N<200)t+=" · Hay pocas células: el conteo pierde precisión.";
+var nr=parseFloat($("nbn").value);
+if(+$("nbt").value<2&&nr>0)t+=" · Leucocitos corregidos: "+Math.round(u*100/(100+nr)).toLocaleString("es")+" /µL";
+$("nbc").textContent=t}
+var HM=[["Hematocrito","%",[37,55],[30,45]],["VCM","fL",[60,77],[39,55]],["CHCM","g/dL",[32,36],[30,36]],["Leucocitos","×10³/µL",[6,17],[5.5,19.5]],["Neutrófilos seg.","×10³/µL",[3,11.5],[2.5,12.5]],["Bandas","×10³/µL",[0,0.3],[0,0.3]],["Linfocitos","×10³/µL",[1,4.8],[1.5,7]],["Monocitos","×10³/µL",[0.15,1.35],[0,0.85]],["Eosinófilos","×10³/µL",[0.1,1.25],[0,1.5]],["Plaquetas","×10³/µL",[200,500],[300,700]]];
+(function(){$("h_rg").innerHTML=HM.map(function(x,i){return '<label>'+x[0]+' ('+x[1]+')</label><div class="row"><input id="r_n'+i+'" type="number" inputmode="decimal" step="any" oninput="hmC()"><input id="r_x'+i+'" type="number" inputmode="decimal" step="any" oninput="hmC()"></div>'}).join("")})();
+function hmS(){var s=+$("h_sp").value;$("h_rth").value=s==3?80:60;HM.forEach(function(x,i){$("r_n"+i).value=x[s][0];$("r_x"+i).value=x[s][1]});hmC()}
+function hmC(){
+var g=function(i){return parseFloat($(i).value)},m=$("h_md").value,wbc=g("h_wbc");
+var ab=function(i){var v=g(i);if(isNaN(v))return NaN;return m=="p"?(isNaN(wbc)?NaN:wbc*v/100):v};
+var V=[g("h_hto"),g("h_vcm"),g("h_chcm"),wbc,ab("h_neu"),ab("h_ban"),ab("h_lin"),ab("h_mon"),ab("h_eos"),g("h_plt")];
+var S=V.map(function(v,i){if(isNaN(v))return 0;var lo=parseFloat($("r_n"+i).value),hi=parseFloat($("r_x"+i).value);return v<lo?-1:v>hi?1:0});
+var has=V.some(function(v){return !isNaN(v)});
+if(!has&&isNaN(g("h_ret"))){$("h_out").innerHTML="";return}
+var ret=g("h_ret"),th=g("h_rth")||60,L=[],H=[];
+var add=function(n,v,u,s,t){L.push('<div class="li"><small>'+n+" · "+(isNaN(v)?"":(Math.round(v*100)/100)+" "+u)+'</small><div><span class="tag" style="margin:2px 0 6px;color:var(--'+(s?"warn":"ok")+')">'+(s<0?"Bajo":s>0?"Alto":"Normal")+"</span></div>"+(t?'<div class="a">'+t+"</div>":"")+"</div>")};
+var an=S[0]<0,pen=S[4]<0,thr=S[9]<0;
+if(!isNaN(V[0])){add("Hematocrito",V[0],"%",S[0],an?(isNaN(ret)?"Anemia. Falta el conteo de reticulocitos para saber si es regenerativa.":ret>=th?"Anemia regenerativa (reticulocitos muy altos, más de 200 ×10³/µL, apuntan sobre todo a hemólisis): piensa en hemorragia (digestiva, parásitos, trauma) o hemólisis (IMHA, hemoparásitos como Babesia o Mycoplasma, toxinas). Revisa frotis, proteínas totales y bilirrubina.":"Anemia no regenerativa (o regeneración que aún no inicia, 3 a 5 días): enfermedad crónica o inflamatoria, enfermedad renal, endocrinopatías, deficiencia de hierro, supresión medular (Ehrlichia, FeLV/FIV, fármacos). Repite reticulocitos y considera médula ósea si persiste."):S[0]>0?"Lo más común es hemoconcentración por deshidratación (revisa proteínas totales) o esplenocontracción por excitación. Si está hidratado, considera policitemia absoluta (hipoxia crónica, neoplasias).":"")}
+if(!isNaN(ret))add("Reticulocitos",ret,"×10³/µL",0,ret>=th?"Respuesta regenerativa presente.":"Sin respuesta regenerativa.");
+if(!isNaN(V[1]))add("VCM",V[1],"fL",S[1],S[1]<0?"Microcitosis: sugiere deficiencia de hierro (pérdida crónica de sangre) o shunt portosistémico. En Akita y Shiba el VCM bajo puede ser normal.":S[1]>0?"Macrocitosis: típica de regeneración (policromasia); en gatos considera FeLV; en Caniche puede ser normal. Revisa aglutinación, que da un VCM falsamente alto.":"");
+if(!isNaN(V[2]))add("CHCM",V[2],"g/dL",S[2],S[2]<0?"Hipocromía: regeneración intensa o deficiencia de hierro.":S[2]>0?"Un CHCM alto casi siempre es artefacto (hemólisis in vitro, lipemia, cuerpos de Heinz). Revisa la muestra.":"");
+if(!isNaN(V[3]))add("Leucocitos",V[3],"×10³/µL",S[3],V[3]>50?"Leucocitosis extrema: reacción leucemoide o leucemia. Confirma con frotis y citometría.":S[3]<0?"Leucopenia: mira qué línea baja (neutrófilos o linfocitos).":S[3]>0?"Mira qué línea sube en el diferencial.":"");
+var nh=S[4]>0,bh=S[5]>0,ll=S[6]<0,lh=S[6]>0,mh=S[7]>0,eh=S[8]>0,el=S[8]<0;
+if(!isNaN(V[4]))add("Neutrófilos seg.",V[4],"×10³/µL",S[4],nh?(bh?"Neutrofilia con desviación a la izquierda regenerativa: proceso inflamatorio activo.":"Neutrofilia madura: inflamación, o estrés/corticoides si hay linfopenia y eosinopenia. En gatos considera también excitación."):pen?(bh?"Neutropenia con desviación a la izquierda degenerativa: consumo por inflamación severa o sepsis. Pronóstico reservado.":"Neutropenia: consumo (sepsis, endotoxemia), supresión medular (parvovirus, Ehrlichia, FeLV, fármacos) o causa inmunomediada. En gatos considera panleucopenia y FeLV/FIV."):"");
+if(!isNaN(V[5])&&bh&&!nh&&!pen)add("Bandas",V[5],"×10³/µL",1,"Desviación a la izquierda con neutrófilos normales: inflamación temprana o leve.");
+if(!isNaN(V[6]))add("Linfocitos",V[6],"×10³/µL",S[6],ll?"Linfopenia: estrés/corticoides, infecciones virales (parvovirus) o pérdida de linfa.":lh?"Linfocitosis: excitación (sobre todo gatos), hipoadrenocorticismo, ehrlichiosis crónica o leucemia linfoide si es marcada.":"");
+if(!isNaN(V[7]))add("Monocitos",V[7],"×10³/µL",S[7],mh?"Monocitosis: inflamación crónica o necrosis, estrés (perros), neoplasia, hemólisis inmunomediada o ehrlichiosis.":S[7]<0?"Sin importancia clínica.":"");
+if(!isNaN(V[8]))add("Eosinófilos",V[8],"×10³/µL",S[8],eh?"Eosinofilia: hipersensibilidad (alergia, parásitos), hipoadrenocorticismo o neoplasias (mastocitoma). En gatos, síndrome hipereosinofílico.":el?"Eosinopenia: estrés/corticoides. No suele interpretarse sola.":"");
+if(!isNaN(V[9]))add("Plaquetas",V[9],"×10³/µL",S[9],thr?(V[9]<30?"Muy baja: riesgo de sangrado espontáneo. ":"")+"Trombocitopenia (por debajo de 50 ×10³/µL suele ser inmunomediada; la infecciosa por consumo suele ser más leve): consumo, destrucción inmunomediada, secuestro o menor producción; infecciosas (Ehrlichia, Anaplasma, Rickettsia, Babesia, Leishmania). Confirma en frotis: los agregados plaquetarios (sobre todo en gatos) dan falsos bajos.":S[9]>0?"Trombocitosis reactiva: inflamación, deficiencia de hierro, corticoides o esplenectomía.":"");
+var all=an&&thr&&(pen||S[3]<0);
+if(all)H.push("Pancitopenia: sugiere aplasia o supresión medular (ehrlichiosis crónica, FeLV/FIV en gatos, fármacos, mielofibrosis o neoplasia). Considera aspirado o biopsia de médula ósea.");
+else if(an&&thr)H.push("Anemia con trombocitopenia: en perros piensa en Ehrlichia canis, Anaplasma platys y Babesia; también IMHA con ITP (síndrome de Evans) o CID. Pide frotis, prueba rápida (4Dx) o PCR, y Coombs si hay esferocitos.");
+else if(thr&&!an)H.push("Trombocitopenia aislada: ITP, Anaplasma platys, Ehrlichia, Rickettsia o Leishmania. Confirma en frotis.");
+if(an&&!thr&&!isNaN(ret)&&ret>=th)H.push("Anemia regenerativa sin trombocitopenia: considera IMHA, hemoparásitos o pérdida de sangre. Revisa proteínas totales (bajas en hemorragia).");
+if(nh&&ll)H.push("Patrón de estrés o corticoides: neutrofilia madura con linfopenia"+(el?" y eosinopenia":"")+" (y monocitosis en perros). Considera dolor, enfermedad sistémica o corticoides; si hay signos compatibles, Cushing.");
+if(nh&&(bh||mh))H.push("Patrón inflamatorio: infección o inflamación activa. Busca el foco (piometra, abscesos, neumonía, pancreatitis).");
+if(lh&&eh&&+$("h_sp").value==3)H.push("Linfocitosis con eosinofilia en un perro: considera hipoadrenocorticismo (revisa Na, K y la relación Na:K).");
+var h='';
+if(H.length)h+='<div class="proc" style="margin-top:16px"><b>Pistas combinadas</b>'+H.map(function(x){return '<div style="margin-top:8px">'+x+"</div>"}).join("")+"</div>";
+h+=L.join("");
+if(H.length||an||thr)h+='<p class="note">Qué revisar o pedir: frotis (morfología, parásitos, agregados plaquetarios), bioquímica y urianálisis, prueba de enfermedades transmitidas por garrapatas (4Dx o PCR), Coombs y aspirado de médula ósea según el caso.</p>';
+$("h_out").innerHTML=h}
+var MY={};try{MY=JSON.parse(lsg("vmine")||"{}")}catch(e){MY={}}
+var PR=[["Gastroenteritis aguda / vómito", "Perro y gato", "Valora primero la hidratación, el dolor abdominal y una posible obstrucción o cuerpo extraño. Corrige la deshidratación con la calculadora de Fluidos. Los antibióticos no son de rutina: solo si hay signos de sepsis o infección. Reintroduce pronto una dieta blanda.", [["Maropitant (Cerenia)", "Antiemético de primera línea", ""], ["Ondansetrón (Zofran)", "Antiemético adicional si el vómito persiste", ""], ["Omeprazol (Losec)", "Protector gástrico", ""], ["Sucralfato (Carafate)", "Protector de mucosa (opcional)", ""]]], ["Parvovirosis canina", "Perro", "Aislamiento estricto. La base es la hidratación IV: calcula déficit y mantenimiento en Fluidos y vigila glucosa y potasio. Inicia nutrición enteral temprana cuando deje de vomitar. Se usa antibiótico IV porque se pierde la barrera intestinal. No se vacuna a un paciente enfermo: la vacunación se retoma cuando se recupera.", [["Maropitant (Cerenia)", "Antiemético", ""], ["Ampicilina + sulbactam (Unasyn)", "Antibiótico IV de amplio espectro", ""], ["Omeprazol (Losec)", "Protector gástrico (opcional)", ""], ["Suero hiperinmune (Soroglobuline)", "Suero hiperinmune", "Confirma la dosis en la etiqueta del frasco."]]], ["Ehrlichiosis / anaplasmosis", "Perro", "El tratamiento específico es la doxiciclina: 28 días en ehrlichiosis; en anaplasmosis se usa de 14 a 28 días según el caso. La mejoría clínica suele verse en 24–72 h; si no mejora, revisa el diagnóstico. Apoyo: fluidos y transfusión si la anemia o el sangrado son graves.", [["Doxiciclina (Vibramicina)", "Fármaco de elección", "Duración habitual: 28 días."], ["Prednisona / prednisolona (Meticorten) · inmunosupresora", "Solo si hay trombocitopenia o anemia inmunomediada", "Úsala únicamente con ese diagnóstico."]]], ["Dolor y postoperatorio", "Perro y gato", "Valora el dolor con una escala. Elige un solo AINE: no los combines entre sí ni con corticoides, y úsalos solo en pacientes hidratados y sin enfermedad renal. Combina con un opioide si el dolor es moderado o intenso.", [["Meloxicam (Metacam)", "AINE (elige uno)", ""], ["Carprofeno (Rimadyl)", "AINE (elige uno)", ""], ["Tramadol (Tramal)", "Analgésico opioide leve", ""], ["Morfina", "Opioide para dolor intenso", ""]]], ["Convulsiones / estado epiléptico", "Perro y gato", "Protege al paciente, asegura la vía aérea y mide glucosa (y calcio si puedes). Si la convulsión está activa, usa diazepam IV; sin vía, por vía rectal. Después inicia un anticonvulsivo de mantenimiento.", [["Diazepam (Valium)", "Convulsión activa", ""], ["Levetiracetam (Keppra)", "Anticonvulsivo de mantenimiento o carga", ""], ["Fenobarbital (Luminal)", "Anticonvulsivo de mantenimiento", ""]]], ["Edema pulmonar cardiogénico", "Perro y gato", "Oxígeno, reposo y el menor estrés posible: el manejo agresivo puede empeorar la disnea. Otros fármacos (como pimobendan o sedación) no están en esta lista.", [["Furosemida (Lasix) · urgencia, edema pulmonar", "Diurético de urgencia", ""]]], ["Reacción alérgica", "Perro y gato", "Retira la causa. Una anafilaxia (hipotensión, colapso) requiere además epinefrina y fluidos, que no están en esta lista.", [["Difenhidramina (Benadryl)", "Antihistamínico", ""], ["Dexametasona (Decadron) · antiinflamatoria", "Corticoide", ""]]], ["Sarna y ácaros", "Perro y gato", "Confirma con raspado o examen del oído. Antes de usar ivermectina descarta razas con mutación MDR1 (Collie, Pastor de Shetland, Pastor inglés antiguo, Pastor australiano y cruces).", [["Ivermectina 1% (Ivomec) · sarna y ácaros", "Antiparasitario", "Se repite cada 14 días, de 3 a 4 aplicaciones."]]], ["Demodicosis generalizada", "Perro", "Confirma con raspados profundos. Hoy suelen preferirse las isoxazolinas; la ivermectina es una alternativa. Sube la dosis de forma gradual y vigila ataxia, midriasis y depresión.", [["Ivermectina 1% (Ivomec) · demodicosis generalizada", "Antiparasitario", "Hasta obtener dos raspados negativos."]]], ["Anemia hemolítica inmunomediada", "Perro", "Confírmala con frotis (esferocitos), autoaglutinación o Coombs. Se usa corticoide inmunosupresor con gastroprotección. La transfusión se reserva para anemia grave; la tromboprofilaxis no está en esta lista.", [["Prednisona / prednisolona (Meticorten) · inmunosupresora", "Corticoide inmunosupresor", ""], ["Omeprazol (Losec)", "Gastroprotección", ""]]], ["Cistitis bacteriana", "Perro y gato", "Confirma con urianálisis, y con urocultivo si es recurrente o en gatos. En gatos la cistitis idiopática es más frecuente que la bacteriana, así que no uses antibiótico sin evidencia de infección. En la cistitis esporádica el tratamiento dura de 3 a 5 días. Agrega analgesia si hay dolor.", [["Amoxicilina (Clamoxyl)", "Primera elección", "Referencia de ISCAID: 11–15 mg/kg cada 8 h por 3 a 5 días."], ["Trimetoprim + sulfametoxazol (Bactrim)", "Alternativa", "Cada 12 h por 3 a 5 días."], ["Meloxicam (Metacam)", "Analgesia (solo si está hidratado y sin enfermedad renal)", ""]]], ["Otitis externa", "Perro", "Toma citología (cocos, bacilos o Malassezia) y limpia el oído. La base es el tratamiento tópico según la citología, que no está en esta calculadora. Trata la causa de fondo (alergia, ácaros). Los antibióticos sistémicos se desaconsejan en la mayoría de los casos.", [["Prednisona / prednisolona (Meticorten) · antiinflamatoria", "Solo si el conducto está edematoso, ulcerado o estenótico", "Se usa 0.5–1 mg/kg cada 12 h, o 1 mg/kg cada 24 h, por 7–14 días."], ["Ivermectina 1% (Ivomec) · sarna y ácaros", "Solo si hay ácaros del oído (Otodectes)", "Descarta MDR1 antes de usarla."]]], ["Piodermia", "Perro", "Haz citología antes de cualquier antibiótico. En la piodermia superficial el tratamiento tópico (clorhexidina al 2–4 %) es de elección; el sistémico se reserva para la profunda o si el tópico no funciona. Busca la causa de fondo (alergia, pulgas, endocrino). Con sistémico: unas 2 semanas en superficial y 3 en profunda, y luego revalúa.", [["Cefalexina (Keflex)", "Primera línea", ""], ["Clindamicina (Antirobe)", "Primera línea", ""], ["Amoxicilina + ácido clavulánico (Augmentin)", "Primera línea", ""]]], ["Dermatitis por Malassezia", "Perro", "Confirma con citología. Lo mejor tópico es un shampoo con miconazol al 2 % y clorhexidina al 2 %, dos veces por semana por 3 semanas. En casos generalizados se combina con un antimicótico oral. Trata la causa de fondo (alergia, seborrea, endocrino) y sigue unos 7–14 días tras la cura clínica.", [["Ketoconazol (Nizoral)", "Antimicótico oral de elección", ""], ["Itraconazol (Sporanox)", "Alternativa", ""], ["Fluconazol (Diflucan)", "Alternativa (hepatopatía o perros muy pequeños)", ""]]]];
+(function(){$("dzsel").innerHTML=PR.map(function(p,i){return '<option value="'+i+'">'+p[0]+"</option>"}).join("")})();
+function dzI(n){for(var i=0;i<D.length;i++)if(D[i][1]==n)return D[i];return null}
+function dzB(){var p=PR[$("dzsel").value],sp=$("dzsp").value;
+$("dznt").innerHTML="<b>"+p[1]+"</b><br>"+p[2]+(sp=="g"&&p[1]=="Perro"?"<br><b>Este protocolo está pensado para perros.</b>":"");
+$("dzout").innerHTML=p[3].map(function(it,i){var x=dzI(it[0]);
+return '<div class="dcard" style="--cc:'+CC[x[0]]+';margin-top:16px"><span class="bd" style="--cc:'+CC[x[0]]+'">'+it[1]+'</span><div class="dname">'+x[1]+(brandOf(x[1])?" · "+brandOf(x[1]):"")+'</div><div class="note" style="margin-top:2px" id="dzd'+i+'"></div>'+
+'<div class="row"><div><label id="dzl'+i+'">mg a aplicar</label><div class="dv" id="dzm'+i+'">—</div></div><div id="dzcw'+i+'"><label>Concentración</label><input id="dzc'+i+'" type="number" inputmode="decimal" step="any" value="'+lsg("vd_"+x[1])+'" oninput="dzS('+i+')"></div></div>'+
+'<div class="big" id="dzv'+i+'" style="font-size:34px;text-align:left;margin:6px 0 0">—</div></div>'}).join("");dzC()}
+function dzS(i){var p=PR[$("dzsel").value];lss("vd_"+dzI(p[3][i][0])[1],$("dzc"+i).value);dzC()}
+function dzC(){var p=PR[$("dzsel").value],w=parseFloat($("dzw").value),sp=$("dzsp").value=="g"?3:2;
+p[3].forEach(function(it,i){var x=dzI(it[0]),dz=x[sp],cn=parseFloat($("dzc"+i).value);
+if(!dz){$("dzd"+i).textContent="No hay una dosis verificada para esta especie. "+x[4];$("dzm"+i).textContent="—";$("dzv"+i).textContent="";$("dzcw"+i).classList.add("hidden");return}
+var un=dz[2],u=un.split(" ")[0],fix=un.indexOf("total")>=0;
+$("dzcw"+i).classList.toggle("hidden",u=="ml");$("dzcw"+i).querySelector("label").textContent="Concentración ("+u+"/ml)";
+$("dzl"+i).textContent=u+" a aplicar";
+$("dzd"+i).textContent=(dz[0]==dz[1]?dz[0]:dz[0]+"–"+dz[1])+" "+(fix?"mg por paciente":u+"/kg")+" · "+(dz[3]||"según indicación")+(it[2]?" · "+it[2]:"")+(dz[4]?" · "+dz[4]:"");
+if(!fix&&(isNaN(w)||w<=0)){$("dzm"+i).textContent="—";$("dzv"+i).textContent="";return}
+var a=fix?dz[0]:dz[0]*w,b=fix?dz[1]:dz[1]*w;
+$("dzm"+i).textContent=rr(a,b,u);
+$("dzv"+i).textContent=u=="ml"?"":(cn>0?rr(a/cn,b/cn,"ml"):"indica la concentración")})}
+dzB();
+function myS(){lss("vmine",JSON.stringify(MY))}
+function isMine(n){return !!(MY&&MY[n]&&MY[n].s)}
+function brandOf(n){return MY&&MY[n]&&MY[n].b?MY[n].b:""}
+function fstarU(){var x=D[$("fd").value];if(!x)return;$("fstar").textContent=isMine(x[1])?"★ Es mío":"☆ Marcar como mío";if(document.activeElement!==$("fbr"))$("fbr").value=brandOf(x[1])}
+function fstarT(){var x=D[$("fd").value];if(!x)return;MY[x[1]]=MY[x[1]]||{};MY[x[1]].s=!MY[x[1]].s;myS();if(CAT[cur]=="★ Mis fármacos"){var k=$("fd").value;setCat(cur);$("fd").value=k;calcD()}else{fstarU();var o=$("fd").options[$("fd").selectedIndex];o.textContent=x[1]+(isMine(x[1])?" ★":"")}}
+function fbrS(){var x=D[$("fd").value];if(!x)return;MY[x[1]]=MY[x[1]]||{};MY[x[1]].b=$("fbr").value.trim();myS();$("dnm").textContent=x[1]+(MY[x[1]].b?" · "+MY[x[1]].b:"")}
+buildA();zui();nbB();hmS();
+setCat(0);
+refRange();
+th(lsg("vct")||"dark");go(0,0);
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById("l_"+i)}
+
+// [nombre, nm, r1, r2, muestra, temp, procedimiento, revisar, qué mide, sube, baja]
+var T=[
+["AST","340 nm",200,50,25,"37 °C","Incubar con muestra y esperar 1 min.",0,"Enzima presente en hígado, músculo y eritrocitos.","Daño hepatocelular o muscular, hemólisis.","Sin importancia clínica."],
+["ALT","340 nm",200,50,25,"37 °C","Incubar con muestra y esperar 1 min.",0,"Enzima hepatocelular, más específica del hígado en perros y gatos.","Daño o inflamación del hepatocito. No mide función hepática.","Sin importancia clínica."],
+["GGT","—",400,100,25,"37 °C","Incubar 1 min.",1,"Enzima del epitelio biliar.","Colestasis, obstrucción biliar; en perros también por corticoides.","Sin importancia clínica."],
+["Fosfatasa alcalina (FA)","405 nm",null,null,null,"37 °C","Datos manuscritos poco legibles en el original.",1,"Enzima de vía biliar, hueso e intestino.","Colestasis, corticoides (perros), crecimiento óseo en jóvenes.","Sin importancia clínica."],
+["Urea","340 nm",400,100,5,"37 °C","Incubar 1 min sin muestra, agregar 5 µl de muestra y medir. Resultado ÷ 2,14.",0,"Producto final del metabolismo de proteínas, eliminado por el riñón.","Azotemia prerrenal, renal o posrenal; dieta rica en proteína; sangrado digestivo.","Falla hepática grave, dieta baja en proteína."],
+["Creatinina","510 nm",400,100,50,"37 °C","Incubar y medir a los 30–90 s.",0,"Producto del músculo, filtrado por el riñón. Refleja la filtración glomerular.","Disminución de la filtración glomerular (azotemia).","Poca masa muscular."],
+["Proteínas totales","545 nm",625,0,12.5,"Ambiente","Homogenizar bien y dejar 10 min a temperatura ambiente.",0,"Suma de albúmina y globulinas.","Deshidratación, inflamación crónica.","Pérdidas digestivas o renales, falla hepática, hemorragia."],
+["Albúmina","630 nm",500,0,5,"Ambiente","Leer a los 30 s.",0,"Proteína sintetizada en el hígado; mantiene la presión oncótica.","Deshidratación.","Hepatopatía, pérdida renal o intestinal, inflamación, hemorragia."],
+["Globulinas","—",null,null,null,"—","Restar proteínas totales − albúmina.",0,"Proteínas de defensa y transporte (inmunoglobulinas, proteínas de fase aguda).","Inflamación o infección crónica; ehrlichiosis.","Inmunodeficiencia, pérdida de proteínas."],
+["Relación Alb/Glob","—",null,null,null,"—","Dividir albúmina ÷ globulinas.",0,"Compara albúmina frente a globulinas.","Poca globulina o mucha albúmina.","Albúmina baja o globulinas altas."],
+["Glucosa","510 nm",500,0,5,"37 °C","Incubar 5 min solo el reactivo y luego 10 min con muestra.",0,"Principal fuente de energía. Separar el suero rápido: las células consumen glucosa.","Diabetes, estrés (sobre todo en gatos), corticoides.","Sepsis, insulinoma, hepatopatía grave, neonatos, muestra tardía."],
+["Calcio","650 / 575 nm",500,0,5,"37 °C","Incubar 2 min con muestra y leer.",0,"Mineral para hueso, músculo y coagulación.","Neoplasias, hiperparatiroidismo, vitamina D.","Hipoalbuminemia, eclampsia, falla renal, pancreatitis."],
+["Bilirrubina directa","Ver Protocolos",null,null,100,"Ambiente","Incubar 5 min. Pasos completos en Protocolos.",0,"Bilirrubina conjugada en el hígado.","Colestasis u obstrucción biliar.","Sin importancia clínica."],
+["Bilirrubina total","Ver Protocolos",null,null,100,"Ambiente","Incubar 5 min. Pasos completos en Protocolos.",0,"Pigmento que viene de la degradación de la hemoglobina.","Hemólisis (indirecta), enfermedad hepática, colestasis (directa).","Sin importancia clínica."],
+["Fósforo","650 nm",500,0,10,"Ambiente","Incubar 5 min con muestra y leer.",0,"Mineral para hueso y energía celular.","Falla renal, hipoparatiroidismo, animales jóvenes.","Hiperparatiroidismo, desnutrición, cetoacidosis."],
+["Sodio","630 nm",500,0,5,"Ambiente","Incubar 5 min. Medir.",0,"Principal catión extracelular; regula el agua corporal.","Deshidratación, pérdida de agua libre.","Vómito, diarrea, Addison, tercer espacio."],
+["Magnesio","500 nm",500,0,5,"Ambiente","Leer inmediatamente.",0,"Cofactor de muchas enzimas; interviene en músculo y corazón.","Falla renal.","Diabetes, enteropatías, diuréticos."],
+["Potasio","500 nm",500,0,5,"Ambiente","Incubar 5 min a temperatura ambiente.",0,"Principal catión intracelular; clave para el ritmo cardiaco.","Falla renal oligúrica, Addison, acidosis, obstrucción urinaria, hemólisis.","Vómito, diarrea, anorexia (gatos), fluidos sin potasio."],
+["Triglicéridos","520 nm",500,0,5,"37 °C","Incubar a 37 °C 5 min sin muestra. Agregar 5 µl de muestra e incubar 5 min más.",0,"Grasa circulante; tomar la muestra en ayuno.","Muestra posprandial, pancreatitis, hipotiroidismo, Cushing, diabetes.","Sin importancia clínica."],
+["HDL","—",300,100,3,"37 °C","Incubar R1 + muestra 5 min. Luego agregar R2, incubar 5 min más y leer.",0,"Lipoproteína que lleva colesterol de los tejidos al hígado.","Dieta, algunas hiperlipidemias.","Hepatopatía, inflamación."],
+["Colesterol","505 nm",500,0,5,"37 °C","Incubar 5 min.",1,"Lípido de membranas y precursor de hormonas.","Hipotiroidismo, Cushing, diabetes, colestasis, síndrome nefrótico.","Hepatopatía grave, enteropatía, mala absorción."],
+["Cloro","—",500,0,5,"Ambiente","Mezclar e incubar 2 min y leer.",0,"Principal anión extracelular; acompaña al sodio.","Deshidratación, acidosis hiperclorémica.","Vómito (alcalosis hipoclorémica), pérdidas gástricas."]];
+(function(){$("sel").innerHTML=T.map(function(x,i){return '<option value="'+i+'">'+x[0]+'</option>'}).join("")})();
+function u(n){return n==null?"—":(Math.round(n*100)/100+" µl")}
+function show(){var x=T[$("sel").value];$("nm").textContent=x[0];$("wn").classList.toggle("hidden",!x[7]);
+$("a1").textContent=x[1];
+$("a2").textContent=x[2]==null?"—":(x[3]?"R1 "+x[2]+" µl + R2 "+x[3]+" µl":x[2]+" µl");
+$("a3").textContent=u(x[4]);$("a4").textContent=x[5];$("pr").textContent=x[6];
+$("c1").innerHTML="<b>Qué es:</b> "+x[8];$("c2").innerHTML="<b>Sube:</b> "+x[9];var k=+$("sel").value;$("sg").textContent=S[k];$("c3").innerHTML="<b>Baja:</b> "+x[10];$("c4").innerHTML=E[k]?"<b>Perro y gato:</b> "+E[k]:"";mix()}
+function mix(){var x=T[$("sel").value],n=parseInt($("nt").value)||1,m=$("mx");
+if(x[2]==null){m.innerHTML="";return}
+var h='<tr><td>Reactivo total'+(x[3]?' R1':'')+'</td><td>'+(x[2]*n)+' µl</td></tr>';
+if(x[3])h+='<tr><td>Reactivo total R2</td><td>'+(x[3]*n)+' µl</td></tr>';
+m.innerHTML=h}
+function gl(){var p=parseFloat($("pt").value),a=parseFloat($("al").value);
+if(isNaN(p)||isNaN(a)||p<=a){$("gr").textContent="";return}
+var g=p-a;$("gr").textContent="Glob "+g.toFixed(2)+" · A/G "+(a/g).toFixed(2)}
+function bu(){var v=parseFloat($("ur").value);$("br").textContent=isNaN(v)?"":"BUN "+(v/2.14).toFixed(1)}
+function upc(){var p=parseFloat($("up").value),c=parseFloat($("uc").value);
+if(isNaN(p)||isNaN(c)||c<=0){$("ur2").textContent="";$("ui").textContent="";return}
+var r=p/(c*25),lim=parseFloat($("ue").value);$("ur2").textContent="UPC "+r.toFixed(2);
+$("ui").textContent=r<0.2?"No proteinúrico":r<=lim?"Dudoso":"Proteinúrico"}
+
+var S=["Aspartato aminotransferasa (AST, antes TGO).","Alanina aminotransferasa (ALT, antes TGP).","Gamma-glutamil transferasa (GGT).","Fosfatasa alcalina (FA; en inglés ALP).","Urea. Su nitrógeno se llama BUN (nitrógeno ureico en sangre).","Creatinina (CREA).","Proteínas totales (PT).","Albúmina (ALB).","Globulinas (GLOB).","Relación albúmina / globulinas (A/G).","Glucosa (GLU).","Calcio (Ca).","Bilirrubina directa o conjugada (BD; en inglés DBIL).","Bilirrubina total (BT; en inglés TBIL).","Fósforo (P), medido como fosfato inorgánico.","Sodio (Na⁺).","Magnesio (Mg²⁺).","Potasio (K⁺).","Triglicéridos (TG).","Lipoproteína de alta densidad (HDL, High Density Lipoprotein).","Colesterol total (CHOL).","Cloro, medido como cloruro (Cl⁻)."];
+var E=["","Perros: también sube con corticoides. Gatos: sube en lipidosis hepática e hipertiroidismo.","Gatos: no se induce por corticoides. Perros: puede subir con corticoides.","Gatos: vida media corta y no se induce por corticoides, por eso cualquier aumento es significativo. Perros: sube con corticoides.","","Gatos: concentran más la orina; con azotemia, una densidad urinaria menor de 1,035 sugiere causa renal (perros: menor de 1,030).","","","Perros: sube en ehrlichiosis. Gatos: sube en PIF, entre otras causas.","","Gatos: el estrés puede dar hiperglucemia marcada sin diabetes.","","","Gatos: ictericia en lipidosis hepática y colangitis. Perros: hemólisis inmunomediada y colestasis.","","","","Gatos: la hipopotasemia es frecuente en enfermedad renal crónica. Perros: hiperpotasemia en Addison.","Perros: el Schnauzer miniatura es raza predispuesta a hipertrigliceridemia.","","Perros: el hipotiroidismo es causa frecuente de aumento.",""];
+var P=[["Hepático",[0,1,3,2,12,13,7,10,20],"Evalúa daño del hepatocito, colestasis y función sintética del hígado."],
+["Renal",[4,5,14,11,15,17,7],"Evalúa filtración glomerular, azotemia y balance de minerales y electrolitos."],
+["Proteínas",[6,7,8,9],"Evalúa hidratación, inflamación y pérdida o síntesis de proteínas."],
+["Metabólico",[10,20,18,19],"Evalúa energía y metabolismo de lípidos."],
+["Electrolitos",[15,17,21,11,14,16],"Evalúa hidratación, equilibrio ácido-base y función neuromuscular y cardiaca."],
+["Todos",null,"Todas las pruebas de la lista."]],pc=0;
+function sh(n){return n.replace(/ \(.*\)/,"")}
+function setP(i){pc=i;
+$("pch").innerHTML=P.map(function(p,j){return '<button class="chip'+(j==i?" on":"")+'" onclick="setP('+j+')">'+(j==5?"":"Perfil ")+p[0]+"</button>"}).join("");
+$("pdsc").textContent=P[i][2];
+var ids=P[i][1]||T.map(function(x,k){return k});
+$("pls").innerHTML=ids.map(function(k){return '<button id="l_b'+k+'" onclick="pick('+k+')">'+sh(T[k][0])+"</button>"}).join("");
+pick(ids[0])}
+function pick(k){$("sel").value=k;show();var b=document.querySelectorAll("#l_pls button");for(var i=0;i<b.length;i++)b[i].classList.remove("on");var e=$("b"+k);if(e)e.classList.add("on")}
+function cv(){var v=parseFloat($("cg").value);$("cr").textContent=isNaN(v)?"":v*10+" g/L  ·  "+v*1000+" mg/dL"}
+setP(0);
+
+window.show=show;window.mix=mix;window.gl=gl;window.bu=bu;window.upc=upc;window.cv=cv;window.setP=setP;window.pick=pick;
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
